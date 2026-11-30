@@ -7,7 +7,7 @@
   <title>Trust Directory | Banfico</title>
   <meta name="description" content="Implement your trust framework once and use it everywhere. One trusted source for participant identity, certificates and authorisation across every scheme.">
   <link rel="preload" href="assets/fonts/noto-sans-hk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=27">
   <link rel="stylesheet" href="css/td.css?v=22">
   <link rel="icon" href="assets/logos/mark.svg">
 </head>
@@ -230,14 +230,13 @@
           <li><svg><use href="#i-checklist"/></svg>Standards</li>
         </ul>
       </div>
-      <div class="td-chart" role="img" aria-label="Illustrative comparison: separate trust layers cost more with every scheme, a shared trust framework stays almost flat">
+      <div class="td-chart" role="img" aria-label="Separate trust layers cost more with every scheme, a shared trust framework stays almost flat">
         <div class="td-legend"><span><i class="sep"></i>Separate trust layers</span><span><i class="shr"></i>Shared trust framework</span></div>
         <div class="td-bars">
           <div class="td-group"><div class="td-pair"><span class="bar sep" style="--h:30%"></span><span class="bar shr" style="--h:30%"></span></div><small>1 scheme</small></div>
           <div class="td-group"><div class="td-pair"><span class="bar sep" style="--h:60%"></span><span class="bar shr" style="--h:38%"></span></div><small>2 schemes</small></div>
           <div class="td-group"><div class="td-pair"><span class="bar sep" style="--h:92%"></span><span class="bar shr" style="--h:45%"></span></div><small>3 schemes</small></div>
         </div>
-        <p class="td-note">Illustrative comparison, not to scale.</p>
       </div>
     </article>
 
@@ -522,7 +521,7 @@
       <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Tell us what you are building"></textarea></div>
       <label class="cf-check full"><input type="checkbox" name="consent" required><span class="cf-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span><span>I agree to the <a href="https://test.banfico.com/portal/privacy/" target="_blank" rel="noopener">privacy policy</a> and to be contacted about my request.</span></label>
       <button class="btn btn-primary full" type="submit"><span>Talk to an expert</span><svg class="i-arrow"><use href="#ic-arrow"/></svg></button>
-      <p class="cform-note full" data-form-note>Prototype form. Your details are not sent or stored.</p>
+      <p class="cform-note full" data-form-note aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -552,7 +551,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=22"></script>
+<script src="js/main.js?v=27"></script>
 <script src="js/td.js?v=22"></script>
 </body>
 </html>

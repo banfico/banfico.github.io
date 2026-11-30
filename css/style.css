@@ -604,6 +604,7 @@ main{display:block}
 .cf-check input:focus-visible+.cf-box{box-shadow:0 0 0 4px rgba(4,77,114,.18)}
 .cf-check.err .cf-box{border-color:#D9534F;animation:shake .4s}
 .cf-check a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.cform-note:empty{display:none}
 .cform-note{font-size:12px;color:var(--muted);text-align:center;transition:color .3s}
 .cform-note.ok{color:#1E8E6E}
 

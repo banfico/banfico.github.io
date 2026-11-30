@@ -110,7 +110,7 @@
   if (plat) {
     const stage = $("[data-stage]", plat);
     const head = $("[data-pl-head]", stage), title = $("[data-pl-title]", stage), text = $("[data-pl-text]", stage);
-    const note = $("[data-pl-note]", stage), link = $("[data-pl-link]", stage);
+    const link = $("[data-pl-link]", stage);
     const slides = $$(".pl-slide", stage);
     let current = null;
     const activate = (item, instant) => {
@@ -120,7 +120,7 @@
       slides.forEach((sl) => sl.classList.toggle("is-active", sl.dataset.slide === item.dataset.slide));
       const apply = () => {
         title.innerHTML = item.dataset.title; text.textContent = item.dataset.text;
-        if (note) note.textContent = item.dataset.note; link.href = item.dataset.href;
+        link.href = item.dataset.href;
       };
       if (instant) apply();
       else { head.classList.add("swap"); setTimeout(() => { apply(); head.classList.remove("swap"); }, 220); }

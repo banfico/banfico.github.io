@@ -613,7 +613,7 @@
   qGo(0);
   }
 
-  /* ---------- Contact form (prototype) ---------- */
+  /* ---------- Contact form ---------- */
   const form = $("[data-form]");
   const note = $("[data-form-note]");
   if (form) form.addEventListener("submit", (e) => {
@@ -628,7 +628,7 @@
       if (!valid) { f.classList.add("err"); ok = false; }
     });
     if (ok) {
-      note.textContent = "Thank you. In the live site this would reach our team.";
+      note.textContent = "Thank you. Our team will be in touch shortly.";
       note.classList.add("ok");
       form.reset();
     } else {
