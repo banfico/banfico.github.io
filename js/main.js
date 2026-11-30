@@ -86,6 +86,7 @@
       });
     };
     wrap(el);
+    el.classList.add("is-split");
   });
 
   /* stagger indexes */
@@ -119,7 +120,8 @@
   const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
   }), { threshold: 0.6 });
-  $$("main [data-count]").forEach((el) => cio.observe(el));
+  /* start counters at 0 so the final figure never flashes before counting */
+  $$("main [data-count]").forEach((el) => { if (!noMotion()) el.textContent = "0"; cio.observe(el); });
 
   /* ---------- Scroll: progress, header state, parallax ---------- */
   const header = $("[data-header]");
@@ -433,17 +435,20 @@
   }
 
   let rz = 0;
-  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => tabs.forEach((t) => t.place()), 120); });
+  addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => tabs.forEach((t) => t.place(true)), 120); });
 
   /* ---------- Tabs (segmented + underline) ---------- */
   const tabs = [];
   $$("[data-tabs]").forEach((list) => {
     const btns = $$("[role=tab]", list);
     const ind = $(".seg-ind, .ul-ind", list);
-    const place = () => {
+    /* instant: jump into place (load, resize, font swap) instead of sliding */
+    const place = (instant) => {
       const b = btns.find((x) => x.getAttribute("aria-selected") === "true");
+      if (instant) ind.style.transition = "none";
       ind.style.setProperty("--x", b.offsetLeft + "px");
       ind.style.setProperty("--w", b.offsetWidth + "px");
+      if (instant) { ind.offsetWidth; ind.style.transition = ""; }
     };
     const select = (b, focus) => {
       if (b.getAttribute("aria-selected") === "true") return;
@@ -474,9 +479,9 @@
       });
     });
     tabs.push({ place });
-    place();
+    place(true);
   });
-  if (document.fonts) document.fonts.ready.then(() => tabs.forEach((t) => t.place()));
+  if (document.fonts) document.fonts.ready.then(() => tabs.forEach((t) => t.place(true)));
 
   /* ---------- Coverage: payment form demo ---------- */
   let demoToken = { dead: true };
@@ -631,4 +636,9 @@
       note.classList.remove("ok");
     }
   });
+
+  /* ---------- Boot done: let transitions run from here on ---------- */
+  const unboot = () => document.documentElement.classList.remove("boot");
+  requestAnimationFrame(() => requestAnimationFrame(unboot));
+  setTimeout(unboot, 400); /* rAF is paused in background tabs */
 })();

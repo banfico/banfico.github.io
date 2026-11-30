@@ -1,7 +1,7 @@
 /* =========================================================
    Banfico / AVS page
    ========================================================= */
-@font-face{font-family:"Noto Sans HK";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/noto-sans-hk-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Noto Sans HK";font-style:normal;font-weight:300 700;font-display:block;src:url(../assets/fonts/noto-sans-hk-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --primary:#044D72;
   --primary-2:#075B86;
@@ -82,6 +82,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.18em;margin-bottom:-.18em}
 .split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease-out);transition-delay:calc(var(--i)*38ms)}
 .split.in .w>span{transform:none}
+/* hold split headings until JS has wrapped the words, so they never show then hide;
+   the delayed animation is a fallback in case the script fails */
+html.js .split:not(.is-split){visibility:hidden;animation:split-fallback 0s 2s forwards}
+@keyframes split-fallback{to{visibility:visible}}
 
 /* generic reveal */
 .reveal{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .9s var(--ease-out),transform 1s var(--ease-out),filter .9s var(--ease-out);transition-delay:var(--d,0s)}
@@ -868,3 +872,12 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .adv-card{min-height:0;border-radius:28px}
   .bento-api,.bento-map{border-radius:28px;padding:24px}
 }
+
+/* ---------- Boot: no transitions on the first frames (header state, tab indicators) ---------- */
+html.boot .site-header,html.boot .site-header::before,html.boot .header-inner,html.boot .seg-ind,html.boot .ul-ind,html.boot .scroll-progress span{transition:none!important}
+
+/* ---------- Page to page: crossfade instead of a white flash ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+.site-header{view-transition-name:site-header}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

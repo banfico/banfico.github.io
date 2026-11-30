@@ -1,0 +1,141 @@
+/* =========================================================
+   Banfico / Fraud Intelligence page
+   Builds on style.css and td.css (shared product-page parts).
+   ========================================================= */
+
+.fi-kicker{font-size:14px;color:var(--muted);margin-bottom:10px}
+
+/* ---------- Hero ---------- */
+.fi-hero .hero-card{background:radial-gradient(900px 600px at 85% 15%,#1D5C93 0%,transparent 60%),radial-gradient(700px 500px at 10% 100%,#4A1A3A 0%,transparent 65%),linear-gradient(150deg,#071F3A 0%,#05142A 60%,#030B19 100%)}
+.fi-hero .b2{background:#B8335E;opacity:.18}
+.fi-pill{color:#9A1F45;background:#FFE7EE}
+.fi-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.fi-steps li{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;font-size:12.5px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background-color .4s,border-color .4s,color .4s}
+.fi-steps li span{font-size:11px;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.fi-steps li.is-on{color:#fff;background:rgba(46,184,149,.28);border-color:rgba(127,224,198,.6)}
+.fi-steps li.is-on span{color:#7FE0C6}
+
+/* ---------- Challenge ---------- */
+.fi-ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.fi-gaps{display:grid;gap:12px}
+.fi-gap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:28px;border-radius:28px;transition:transform .5s var(--ease-out),box-shadow .4s}
+.fi-gap:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.fi-gap h3{font-size:20px;font-weight:500;margin-bottom:6px}
+.fi-gap p{font-size:15px}
+.fi-gaps>:nth-child(1){--ic:#1272AC;--g:linear-gradient(155deg,#1272AC,#05284A)}
+.fi-gaps>:nth-child(2){--ic:#B8335E;--g:linear-gradient(155deg,#B8335E,#6E1634)}
+.fi-gaps>:nth-child(3){--ic:#5A4BD1;--g:linear-gradient(155deg,#5A4BD1,#2B2580)}
+.fi-gap .ic-tile{color:var(--ic);background:var(--pale)}
+.fi-gap.spot:hover .ic-tile{color:#fff;background:var(--g)}
+.fi-reg{position:relative;display:flex;flex-direction:column;gap:28px;padding:36px;border-radius:32px;color:#fff;overflow:hidden;isolation:isolate;background:radial-gradient(520px 360px at 100% 0%,rgba(205,72,110,.32),transparent 65%),radial-gradient(620px 440px at 0% 100%,rgba(128,26,58,.5),transparent 70%),linear-gradient(160deg,#2E0E1C,#12050B)}
+.fi-reg::after,.fi-live-card::after,.fi-prod::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:180px 180px}
+.fi-reg .fi-kicker{color:rgba(255,255,255,.65)}
+.fi-reg>div{padding-right:72px}
+.fi-reg h3{font-size:clamp(24px,2.2vw,30px);line-height:1.2;font-weight:500;letter-spacing:-.02em}
+.fi-reg-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.fi-reg-list li{padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.fi-reg-list b{display:block;font-size:16px;font-weight:600;margin-bottom:4px}
+.fi-reg-list span{font-size:14px;line-height:1.55;color:rgba(255,255,255,.78)}
+.fi-reg-note{margin-top:auto;font-size:15px;line-height:1.6;color:rgba(255,255,255,.75)}
+
+/* ---------- Products: two roles ---------- */
+.fi-seg{margin-bottom:16px}
+.fi-panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:12px}
+.fi-panel[hidden]{display:none}
+.fi-panel.is-entering>*{animation:cardIn .7s var(--ease-out) both}
+.fi-panel.is-entering>:nth-child(2){animation-delay:.08s}
+.fi-prod{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:36px;border-radius:32px;color:#fff;overflow:hidden;isolation:isolate}
+.fi-prod-cfd{background:radial-gradient(560px 360px at 100% 0%,rgba(0,122,255,.5),transparent 65%),radial-gradient(620px 440px at 0% 100%,rgba(0,170,150,.18),transparent 70%),linear-gradient(155deg,#004E9E,#032457 48%,#000816)}
+.fi-prod-fis{background:radial-gradient(520px 360px at 100% 0%,rgba(95,211,176,.3),transparent 65%),radial-gradient(620px 440px at 0% 100%,rgba(10,110,95,.55),transparent 70%),linear-gradient(160deg,#07302A,#031612)}
+.fi-code{font-size:clamp(56px,6vw,84px);line-height:1;font-weight:600;letter-spacing:-.04em;color:rgba(255,255,255,.92)}
+.fi-prod h3{font-size:24px;font-weight:500;letter-spacing:-.015em}
+.fi-prod p:not(.fi-code){font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.fi-prod .btn{margin-top:auto;box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+.fi-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fi-mod{display:flex;flex-direction:column;padding:28px;border-radius:28px}
+.fi-mod h4{font-size:20px;line-height:1.25;font-weight:500;letter-spacing:-.01em;color:var(--ink);margin-bottom:10px}
+.fi-mod p:not(.fi-kicker){font-size:14.5px;line-height:1.6;color:var(--muted)}
+.fi-opts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.fi-opts li{display:inline-flex;align-items:center;height:30px;padding:0 10px;border-radius:10px;font-size:12.5px;color:var(--ink);background:var(--pale)}
+
+/* ---------- Live in production ---------- */
+.fi-live{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center}
+.fi-live-card{order:2}
+.fi-live-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:420px;padding:36px;border-radius:32px;color:#fff;overflow:hidden;isolation:isolate;background:radial-gradient(520px 360px at 100% 0%,rgba(95,211,176,.3),transparent 65%),radial-gradient(620px 440px at 0% 100%,rgba(10,110,95,.55),transparent 70%),linear-gradient(160deg,#07302A,#031612)}
+.fi-badge{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:12px;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.fi-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:livePulse 1.8s ease-out infinite}
+.fi-since{font-size:15px;color:rgba(255,255,255,.7)}
+.fi-date{font-size:clamp(48px,5.2vw,76px);line-height:1;font-weight:500;letter-spacing:-.04em;margin-top:8px}
+.fi-live-text{margin:24px 0 32px;max-width:560px;font-size:16px;line-height:1.65;color:var(--muted)}
+.fi-rules li{height:38px;padding:0 14px;font-size:14px}
+
+/* ---------- How it works ---------- */
+
+/* ---------- Network ---------- */
+.fi-net{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:0;align-items:start;padding:40px;border-radius:40px;background:#fff}
+.fi-net-col{display:flex;flex-direction:column;align-items:stretch}
+.fi-net-plat,.fi-net-banks,.fi-net-hub{padding:22px 24px;border-radius:24px}
+.fi-net-plat{background:var(--pale)}
+.fi-net-plat h3,.fi-net-hub h3{font-size:22px;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.fi-net-plat span,.fi-net-hub span,.fi-net-banks span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.fi-net-plat .fi-kicker{margin-bottom:6px;font-size:13px}
+.fi-net-link{position:relative;display:flex;justify-content:center;height:64px}
+.fi-net-link::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #C9D0D6}
+.fi-net-link em{position:relative;align-self:center;padding:4px 10px;border-radius:8px;font-style:normal;font-size:12px;color:var(--muted);background:#fff}
+.fi-net-banks{border:1px solid var(--line)}
+.fi-net-banks b{display:block;font-size:16px;font-weight:500;color:var(--ink)}
+.fi-net-mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:30px}
+.fi-net-x{height:2px;background:linear-gradient(90deg,var(--primary),var(--green))}
+.fi-net-hub{text-align:center;color:#fff;background:linear-gradient(155deg,#0A5CA6,#05305E 55%,#021A36);box-shadow:0 20px 40px -20px rgba(4,77,114,.6)}
+.fi-net-hub img{width:28px;height:28px;margin:0 auto 10px}
+.fi-net-hub h3{color:#fff}
+.fi-net-hub .fi-kicker{color:rgba(255,255,255,.6);margin-bottom:4px;font-size:13px}
+.fi-net-hub span{color:rgba(255,255,255,.72)}
+.fi-net-note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--muted);text-align:center}
+
+/* ---------- Why Banfico ---------- */
+.fi-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fi-stats .td-stat{min-height:200px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1280px){
+  .fi-mods{grid-template-columns:1fr}
+  .fi-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  .fi-ch,.fi-panel,.fi-live{grid-template-columns:1fr}
+  .fi-live{gap:32px}
+  .fi-live-card{order:0}
+  .fi-net{grid-template-columns:1fr;gap:16px}
+  .fi-net-mid{order:-1;margin:0}
+}
+@media (max-width:760px){
+  .fi-steps{grid-template-columns:1fr 1fr}
+  .fi-seg button{height:auto;min-height:52px;line-height:1.25;text-align:center}
+  .fi-seg button svg{display:none}
+  .fi-seg .seg-ind{height:calc(100% - 10px)}
+  .fi-gap,.fi-mod{padding:22px;border-radius:24px}
+  .fi-reg,.fi-prod,.fi-live-card{padding:24px;border-radius:24px}
+  .fi-reg>div{padding-right:48px}
+  .fi-live-card{min-height:280px}
+  .fi-net{padding:16px;border-radius:24px}
+  .fi-net-mid{grid-template-columns:1fr}
+  .fi-net-x{display:none}
+  .fi-stats{grid-template-columns:1fr}
+  .fi-stats .td-stat{min-height:0}
+}
+
+/* How it works reuses the AVS steps, with four columns */
+.steps-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1280px){.steps-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.steps-4{grid-template-columns:1fr}}
+
+/* Stats: a coloured icon anchors each figure, the tile fills on hover */
+.fi-stats .td-stat{transition:background-color .4s}
+.fi-stats .ic-tile{position:absolute;top:28px;right:28px;color:var(--ic);background:#fff;transition:background .4s,color .4s}
+.fi-stats .td-stat:hover .ic-tile{color:#fff;background:var(--g)}
+.fi-stats>:nth-child(1){--ic:#1272AC;--g:linear-gradient(155deg,#1272AC,#05284A)}
+.fi-stats>:nth-child(2){--ic:#14A182;--g:linear-gradient(155deg,#14A182,#0A5E4F)}
+.fi-stats>:nth-child(3){--ic:#5A4BD1;--g:linear-gradient(155deg,#5A4BD1,#2B2580)}
+.fi-stats>:nth-child(4){--ic:#E0803F;--g:linear-gradient(155deg,#E0803F,#9A4515)}
+@media (max-width:760px){.fi-stats .ic-tile{top:24px;right:24px}}
