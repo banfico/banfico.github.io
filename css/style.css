@@ -94,11 +94,10 @@ html.js .split:not(.is-split){visibility:hidden;animation:split-fallback 0s 2s f
 .stagger.in>*{opacity:1;transform:none}
 
 /* ---------- Header ---------- */
-.site-header{position:fixed;inset:0 0 auto 0;z-index:100;height:100px;transition:transform .5s var(--ease-out)}
+.site-header{position:fixed;inset:0 0 auto 0;z-index:100;height:76px;transition:transform .5s var(--ease-out)}
 .header-inner{position:relative;z-index:3;height:100%;max-width:calc(var(--container) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;transition:height .4s var(--ease-out)}
 .site-header::before{content:"";position:absolute;inset:0;z-index:2;background:#fff;border-bottom:1px solid rgba(20,27,52,.06);opacity:0;transition:opacity .4s}
 .site-header.is-scrolled::before,.site-header.menu-open::before{opacity:1}
-.site-header.is-scrolled{height:76px}
 .brand img{width:118px;height:auto;transition:transform .5s var(--ease-out)}
 .brand:hover img{transform:scale(1.03)}
 .nav{position:relative}
@@ -227,7 +226,7 @@ main{display:block}
 .card p{font-size:14px;line-height:1.6;color:var(--muted)}
 
 /* ---------- Hero ---------- */
-.hero{padding-top:100px}
+.hero{padding-top:76px}
 .hero-card{position:relative;margin:0 var(--inset);border-radius:var(--radius-xl);min-height:min(700px,calc(100vh - 160px));display:flex;align-items:center;overflow:hidden;color:#fff;background:linear-gradient(135deg,#043E50,#065D67 55%,#064F5E);isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .hero-tex{position:absolute;left:-12%;top:-12%;width:124%;height:124%;max-width:none;object-fit:cover;opacity:.95;filter:hue-rotate(34deg) saturate(.7) brightness(.62);animation:heroDrift 26s var(--ease-in-out) infinite alternate;transform:translate3d(var(--px,0),var(--py,0),0)}
