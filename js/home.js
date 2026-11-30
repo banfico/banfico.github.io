@@ -69,7 +69,6 @@
     matrix.appendChild(frag);
     const cells = [...matrix.children];
     const ROWS = Math.ceil(N / COLS);
-    let timers = [];
     const twinkle = () => {
       if (noMotion()) return;
       const d = cells[Math.floor(Math.random() * N)];
@@ -82,19 +81,27 @@
       d.classList.toggle("lit");
     };
     // occasional sweep: from the left, diagonally or out from the centre
+    // the three wave patterns take turns, one every 8 seconds
+    let kind = 0;
     const wave = () => {
-      if (noMotion() || Math.random() < 0.35) return;
-      const kind = Math.floor(Math.random() * 3);
-      const cx = (COLS - 1) / 2, cy = (ROWS - 1) / 2;
+      if (noMotion()) return;
+      const k = kind++ % 3, cx = (COLS - 1) / 2, cy = (ROWS - 1) / 2;
       cells.forEach((d, i) => {
         const c = i % COLS, r = Math.floor(i / COLS);
-        const dist = kind === 0 ? c : kind === 1 ? c + r : Math.hypot(c - cx, (r - cy) * 1.6);
+        const dist = k === 0 ? c : k === 1 ? c + r : Math.hypot(c - cx, (r - cy) * 1.6);
         setTimeout(() => { d.classList.add("wave"); setTimeout(() => d.classList.remove("wave"), 520); }, dist * 42);
       });
     };
+    const APPEAR = 700 + COLS * 10 + 500; // squares finish popping in
+    let timers = [], first = true;
     new IntersectionObserver((es) => es.forEach((e) => {
-      timers.forEach(clearInterval); timers = [];
-      if (e.isIntersecting) timers = [setInterval(twinkle, 220), setInterval(shuffle, 900), setInterval(wave, 9000)];
+      timers.forEach((t) => { clearInterval(t); clearTimeout(t); }); timers = [];
+      if (!e.isIntersecting || noMotion()) return;
+      timers.push(setInterval(twinkle, 220), setInterval(shuffle, 900));
+      // first wave 3s after the squares appear, then a different pattern every 8s
+      const start = setTimeout(() => { wave(); timers.push(setInterval(wave, 8000)); }, first ? APPEAR + 3000 : 3000);
+      timers.push(start);
+      first = false;
     }), { threshold: 0.2 }).observe(matrix);
   }
 

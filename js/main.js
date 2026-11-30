@@ -14,16 +14,52 @@
   /* ---------- Menu layout: full width (default) or compact via ?menu=compact ---------- */
   html.dataset.menu = new URLSearchParams(location.search).get("menu") === "compact" ? "compact" : "full";
 
-  /* ---------- Background videos: play only while visible ---------- */
-  const bgVideos = [...document.querySelectorAll("[data-bg-video]")];
+  /* ---------- Background videos: seamless crossfade loop, play only while visible ---------- */
+  // Two copies of each video take turns: before one ends, the other starts from
+  // the beginning and fades in, so the restart is never visible as a jump.
+  const FADE = 1.6; // seconds of overlap
+  const motionOff = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || html.classList.contains("no-motion");
+  const loops = [...document.querySelectorAll("[data-bg-video]")].map((a) => {
+    const b = a.cloneNode(true);
+    a.loop = b.loop = false;
+    b.removeAttribute("autoplay");
+    b.setAttribute("aria-hidden", "true");
+    b.classList.add("xf-off");
+    a.after(b);
+    const st = { vids: [a, b], cur: 0, fading: false, visible: false };
+    const handover = () => {
+      if (st.fading) return;
+      const v = st.vids[st.cur], next = st.vids[1 - st.cur];
+      st.fading = true;
+      next.currentTime = 0;
+      next.play().catch(() => {});
+      next.classList.remove("xf-off");
+      v.classList.add("xf-off");
+      setTimeout(() => { v.pause(); st.cur = 1 - st.cur; st.fading = false; }, FADE * 1000);
+    };
+    const tick = () => {
+      const v = st.vids[st.cur];
+      if (v.duration && v.currentTime >= v.duration - FADE) handover();
+    };
+    st.vids.forEach((v) => {
+      v.addEventListener("timeupdate", tick);
+      v.addEventListener("ended", () => { if (v === st.vids[st.cur]) handover(); });
+    });
+    setInterval(() => { if (st.visible) tick(); }, 200);
+    return st;
+  });
   const vio = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting && !(window.matchMedia("(prefers-reduced-motion: reduce)").matches || html.classList.contains("no-motion"))) {
-      if (v.preload === "none") { v.preload = "auto"; v.load(); }
+    const st = loops.find((l) => l.vids[0] === e.target);
+    if (!st) return;
+    const v = st.vids[st.cur];
+    st.visible = e.isIntersecting;
+    if (e.isIntersecting && !motionOff()) {
+      st.vids.forEach((x) => { if (x.preload === "none") { x.preload = "auto"; x.load(); } });
       v.play().catch(() => {});
-    } else v.pause();
+      if (st.fading) st.vids[1 - st.cur].play().catch(() => {});
+    } else st.vids.forEach((x) => x.pause());
   }), { threshold: 0.05 });
-  bgVideos.forEach((v) => vio.observe(v));
+  loops.forEach((l) => vio.observe(l.vids[0]));
 
   /* ---------- Split headings into words ---------- */
   $$(".split").forEach((el) => {
@@ -274,17 +310,12 @@
   }));
   addEventListener("resize", () => { if (isDesktopNav() && mm.classList.contains("is-open")) setMobile(false); });
 
-  /* ---------- Hero: tilt + texture parallax ---------- */
+  /* ---------- Hero: card tilt ---------- */
   const heroCard = $(".hero-card");
   const tilt = $("[data-tilt]");
-  const heroTex = $(".hero-card .hero-tex") || document.createElement("i");
   if (finePointer && heroCard && tilt) {
     heroCard.addEventListener("pointermove", (e) => {
       if (noMotion()) return;
-      const r = heroCard.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      heroTex.style.setProperty("--px", (nx * -18).toFixed(1) + "px");
-      heroTex.style.setProperty("--py", (ny * -18).toFixed(1) + "px");
       const tr = tilt.getBoundingClientRect();
       const tx = (e.clientX - tr.left) / tr.width - 0.5, ty = (e.clientY - tr.top) / tr.height - 0.5;
       tilt.style.setProperty("--ry", (tx * 7).toFixed(2) + "deg");
