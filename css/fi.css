@@ -9,11 +9,6 @@
 .fi-hero .hero-card{background:radial-gradient(900px 600px at 85% 15%,#1D5C93 0%,transparent 60%),radial-gradient(700px 500px at 10% 100%,#4A1A3A 0%,transparent 65%),linear-gradient(150deg,#071F3A 0%,#05142A 60%,#030B19 100%)}
 .fi-hero .b2{background:#B8335E;opacity:.18}
 .fi-pill{color:#9A1F45;background:#FFE7EE}
-.fi-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 0;padding:0;list-style:none}
-.fi-steps li{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:12px;font-size:12.5px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);transition:background-color .4s,border-color .4s,color .4s}
-.fi-steps li span{font-size:11px;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
-.fi-steps li.is-on{color:#fff;background:rgba(46,184,149,.28);border-color:rgba(127,224,198,.6)}
-.fi-steps li.is-on span{color:#7FE0C6}
 
 /* ---------- Challenge ---------- */
 .fi-ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
@@ -125,10 +120,6 @@
   .fi-stats .td-stat{min-height:0}
 }
 
-/* How it works reuses the AVS steps, with four columns */
-.steps-4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1280px){.steps-4{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.steps-4{grid-template-columns:1fr}}
 
 /* Stats: a coloured icon anchors each figure, the tile fills on hover */
 .fi-stats .td-stat{transition:background-color .4s}

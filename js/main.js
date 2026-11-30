@@ -611,28 +611,75 @@
   }
 
   /* ---------- Contact form ---------- */
-  const form = $("[data-form]");
-  const note = $("[data-form-note]");
-  if (form) form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    let ok = true;
-    $$(".field, .cf-check", form).forEach((f) => {
-      const inp = $("input, textarea", f);
-      if (!inp.required) return;
-      const v = inp.type === "checkbox" ? inp.checked : inp.value.trim();
-      const valid = v && (inp.type !== "email" || /\S+@\S+\.\S+/.test(inp.value));
-      f.classList.remove("err"); void f.offsetWidth;
-      if (!valid) { f.classList.add("err"); ok = false; }
+  const wireForm = (form) => {
+    const note = $("[data-form-note]", form);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let ok = true;
+      $$(".field, .cf-check", form).forEach((f) => {
+        const inp = $("input, textarea", f);
+        if (!inp.required) return;
+        const v = inp.type === "checkbox" ? inp.checked : inp.value.trim();
+        const valid = v && (inp.type !== "email" || /\S+@\S+\.\S+/.test(inp.value));
+        f.classList.remove("err"); void f.offsetWidth;
+        if (!valid) { f.classList.add("err"); ok = false; }
+      });
+      if (ok) {
+        note.textContent = "Thank you. Our team will be in touch shortly.";
+        note.classList.add("ok");
+        form.reset();
+      } else {
+        note.textContent = "Please complete the highlighted fields.";
+        note.classList.remove("ok");
+      }
     });
-    if (ok) {
-      note.textContent = "Thank you. Our team will be in touch shortly.";
-      note.classList.add("ok");
-      form.reset();
-    } else {
-      note.textContent = "Please complete the highlighted fields.";
-      note.classList.remove("ok");
-    }
-  });
+  };
+  const pageForm = $("[data-form]");
+  if (pageForm) wireForm(pageForm);
+
+  /* ---------- Contact modal: every CTA opens the form in a dialog ---------- */
+  if (pageForm && window.HTMLDialogElement) {
+    const dlg = document.createElement("dialog");
+    dlg.className = "cmodal";
+    dlg.setAttribute("aria-labelledby", "m-title");
+    const form = pageForm.cloneNode(true);
+    $$("[id]", form).forEach((el) => { el.id = "m-" + el.id; });
+    $$("label[for]", form).forEach((el) => { el.htmlFor = "m-" + el.htmlFor; });
+    $(".cform-title", form).id = "m-title";
+    dlg.innerHTML = '<button class="cmodal-x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>';
+    dlg.appendChild(form);
+    document.body.appendChild(dlg);
+    wireForm(form);
+    const btnLabel = $("button[type=submit] span", form);
+    const defLabel = btnLabel.textContent;
+    const note = $("[data-form-note]", form);
+
+    const open = (cta) => {
+      const span = cta.matches(".btn") && $("span", cta);
+      btnLabel.textContent = (span && span.textContent.trim()) || defLabel;
+      note.textContent = ""; note.classList.remove("ok");
+      $$(".err", form).forEach((f) => f.classList.remove("err"));
+      dlg.classList.remove("is-closing");
+      html.classList.add("modal-open");
+      dlg.showModal();
+    };
+    const close = () => {
+      if (!dlg.open || dlg.classList.contains("is-closing")) return;
+      if (noMotion()) { dlg.close(); return; }
+      dlg.classList.add("is-closing");
+      setTimeout(() => dlg.close(), 220);
+    };
+    dlg.addEventListener("close", () => { dlg.classList.remove("is-closing"); html.classList.remove("modal-open"); });
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+    $(".cmodal-x", dlg).addEventListener("click", close);
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href="#contact"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      open(a);
+    });
+  }
 
   /* ---------- Boot done: let transitions run from here on ---------- */
   const unboot = () => document.documentElement.classList.remove("boot");

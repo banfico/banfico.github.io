@@ -37,6 +37,8 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
+/* gradients start under the border, so a semi-transparent border never shows a repeated strip */
+*,*::before,*::after{background-origin:border-box!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;text-rendering:optimizeLegibility}
 img,svg{display:block;max-width:100%}
@@ -62,6 +64,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-primary:hover{background:var(--primary-2)}
 .btn-white{background:#fff;color:var(--primary)}
 .btn-white:hover{background:#EBEBEB}
+.btn-glass{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn-glass:hover{background:rgba(255,255,255,.2)}
 .btn-sm{--h:36px;font-size:13px;padding:0 14px;border-radius:17px;gap:8px}
 .btn-sm .i-arrow{width:16px;height:16px}
 
@@ -260,6 +264,11 @@ main{display:block}
 .hero-lede{font-size:16px;line-height:1.6;color:rgba(255,255,255,.86);max-width:520px;margin-bottom:36px}
 .hero-copy .btn-white{box-shadow:0 0 0 4px rgba(255,255,255,.24)}
 .hero .reveal{filter:none}
+/* glass needs an opaque parent to blur what is behind it: the visual itself only
+   rises, its pieces fade in on their own, so the blur is there from the first frame */
+.hero-visual.reveal{opacity:1}
+.hero-visual.reveal>*{opacity:0;transition:opacity .9s var(--ease-out) var(--d,0s)}
+.hero-visual.reveal.in>*{opacity:1}
 
 .hero-visual{position:relative;perspective:1200px}
 .verify-card{position:relative;max-width:520px;margin-left:auto;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 40px 80px -30px rgba(0,20,30,.6),inset 0 1px 0 rgba(255,255,255,.25);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .6s var(--ease-out);overflow:hidden}
@@ -295,12 +304,11 @@ main{display:block}
 .vc-foot-title{font-size:14px;font-weight:500;transition:opacity .3s}
 .vc-foot-sub{font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;transition:opacity .3s}
 .fade-swap{opacity:0}
-.vc-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;font-size:13px;color:#fff;background:rgba(6,40,52,.55);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 30px -14px rgba(0,20,30,.6);animation:float 6s var(--ease-in-out) infinite}
+.vc-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;font-size:13px;color:#fff;background:rgba(6,40,52,.55);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 30px -14px rgba(0,20,30,.6)}
 .vc-chip-a{left:-28px;bottom:-26px}
-.vc-chip-b{right:24px;top:-22px;animation-delay:-3s}
+.vc-chip-b{right:24px;top:-22px}
 .vc-chip svg{width:16px;height:16px;color:#7FE0C6}
 .vc-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,184,149,.2);animation:livePulse 1.8s ease-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
 @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(46,184,149,.5)}100%{box-shadow:0 0 0 10px rgba(46,184,149,0)}}
 
 /* logos marquee */
@@ -359,6 +367,11 @@ main{display:block}
 .step.is-active p{transform:translateY(-4px);transition-delay:.05s}
 .step h3{margin-top:auto;font-size:20px;line-height:1.3;font-weight:400;margin-bottom:12px}
 .step p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.82)}
+
+/* four-column variant of the steps */
+.steps-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1280px){.steps-4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.steps-4{grid-template-columns:1fr}}
 
 /* ---------- Gateway (Figma 495:1787) ---------- */
 .gateway{display:grid;grid-template-columns:minmax(0,296px) auto;justify-content:space-between;gap:56px;align-items:center}
@@ -882,3 +895,26 @@ html.boot .site-header::before,html.boot .seg-ind,html.boot .ul-ind,html.boot .s
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* ---------- Contact modal ---------- */
+html.modal-open{overflow:hidden}
+.cmodal{position:fixed;inset:0;width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;border-radius:32px;background:#fff;color:var(--ink);box-shadow:0 40px 120px -20px rgba(10,15,24,.45);overflow:auto;overscroll-behavior:contain;animation:cm-in .45s var(--ease-out)}
+.cmodal::backdrop{background:rgba(10,15,24,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:cm-fade .3s ease-out}
+.cmodal.is-closing{animation:cm-out .22s ease-in forwards}
+.cmodal.is-closing::backdrop{animation:cm-fade .22s ease-in reverse forwards}
+.cmodal .cform{padding:48px 48px 40px}
+.cmodal .cform-title{padding-right:48px}
+.cmodal-x{position:absolute;top:20px;right:20px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--pale);color:var(--ink);cursor:pointer;transition:background-color .2s,transform .3s var(--ease-out)}
+.cmodal-x:hover{background:#E6E6E6;transform:rotate(90deg)}
+.cmodal-x:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.cmodal-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@keyframes cm-in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes cm-out{to{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes cm-fade{from{opacity:0}}
+@media (max-width:640px){
+  .cmodal{width:100%;max-width:none;max-height:calc(100dvh - 24px);margin:auto 0 0;border-radius:24px 24px 0 0}
+  .cmodal .cform{grid-template-columns:1fr;padding:32px 20px 24px}
+  .cmodal-x{top:16px;right:16px;width:40px;height:40px}
+  @keyframes cm-in{from{transform:translateY(100%)}}
+}
+@media (prefers-reduced-motion:reduce){.cmodal,.cmodal::backdrop{animation:none}}
