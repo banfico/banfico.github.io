@@ -94,10 +94,13 @@ html.js .split:not(.is-split){visibility:hidden;animation:split-fallback 0s 2s f
 .stagger.in>*{opacity:1;transform:none}
 
 /* ---------- Header ---------- */
-.site-header{position:fixed;inset:0 0 auto 0;z-index:100;height:84px;transition:transform .5s var(--ease-out)}
-.header-inner{position:relative;z-index:3;height:100%;max-width:calc(var(--container) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;transition:height .4s var(--ease-out)}
-.site-header::before{content:"";position:absolute;inset:0;z-index:2;background:#fff;border-bottom:1px solid rgba(20,27,52,.06);opacity:0;transition:opacity .4s}
-.site-header.is-scrolled::before,.site-header.menu-open::before{opacity:1}
+/* Solid white bar, fixed height. Only a hairline appears once the page leaves the top.
+   Own view-transition name so it stays put while pages crossfade. */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:100;height:84px;view-transition-name:site-header}
+.header-inner{position:relative;z-index:3;height:100%;max-width:calc(var(--container) + var(--pad)*2);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.site-header::before{content:"";position:absolute;inset:0;z-index:2;background:#fff;box-shadow:0 1px 0 rgba(20,27,52,0);transition:box-shadow .25s}
+.site-header.is-scrolled::before,.site-header.menu-open::before{box-shadow:0 1px 0 rgba(20,27,52,.08)}
+::view-transition-group(site-header),::view-transition-old(site-header),::view-transition-new(site-header){animation:none}
 .brand img{width:118px;height:auto;transition:transform .5s var(--ease-out)}
 .brand:hover img{transform:scale(1.03)}
 .nav{position:relative}
@@ -138,7 +141,6 @@ html.js .split:not(.is-split){visibility:hidden;animation:split-fallback 0s 2s f
 /* dimming: plain tint, no blur (blur smeared the page edges) */
 .mega-scrim{position:fixed;inset:0;z-index:1;background:rgba(9,22,33,.42);opacity:0;pointer-events:none;transition:opacity .4s var(--ease-out)}
 .site-header.menu-open .mega-scrim{opacity:1;pointer-events:auto}
-.site-header.menu-open::before{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* shared components */
 .mega-inner{display:grid;gap:8px;padding:14px;grid-template-columns:380px 280px}
@@ -181,7 +183,7 @@ html[data-menu="full"] .mega-panel.is-active{transform:none}
 html[data-menu="full"] .mega-inner{max-width:1440px;margin:0 auto;padding:28px 64px 40px;grid-template-columns:280px minmax(0,1fr) 300px;gap:48px;border-top:1px solid var(--line)}
 html[data-menu="full"] .mega-intro{display:flex;flex-direction:column;gap:12px;padding-top:12px}
 html[data-menu="full"] .mega-items{grid-template-columns:1fr 1fr;gap:4px 12px}
-html[data-menu="full"] .site-header.menu-open::before{border-bottom-color:transparent}
+html[data-menu="full"] .site-header.menu-open::before{box-shadow:none}
 .mega-kicker{font-size:13px;font-weight:500;color:var(--primary)}
 .mega-title{font-size:26px;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
 .mega-desc{font-size:14px;line-height:1.6;color:var(--muted)}
@@ -758,7 +760,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
 }
 @media (max-width:760px){
   :root{--pad:20px;--inset:8px;--radius-xl:28px;--radius-lg:24px}
-  .site-header,.site-header.is-scrolled{height:68px}
+  .site-header{height:68px}
   .brand img{width:96px}
   .hero{padding-top:72px}
   .hero-card{min-height:0}
@@ -874,7 +876,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
 }
 
 /* ---------- Boot: no transitions on the first frames (header state, tab indicators) ---------- */
-html.boot .site-header,html.boot .site-header::before,html.boot .header-inner,html.boot .seg-ind,html.boot .ul-ind,html.boot .scroll-progress span{transition:none!important}
+html.boot .site-header::before,html.boot .seg-ind,html.boot .ul-ind,html.boot .scroll-progress span{transition:none!important}
 
 /* ---------- Page to page: crossfade instead of a white flash ---------- */
 @view-transition{navigation:auto}

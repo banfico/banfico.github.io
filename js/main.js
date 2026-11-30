@@ -127,13 +127,12 @@
   const header = $("[data-header]");
   const progress = $(".scroll-progress span");
   const parallax = $$("[data-parallax]");
-  let lastY = window.scrollY, ticking = false;
+  let ticking = false;
   const onScroll = () => {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
-    header.classList.toggle("is-scrolled", y > 24);
-    lastY = y;
+    header.classList.toggle("is-scrolled", y > 0);
     if (!noMotion()) parallax.forEach((img) => {
       const r = img.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
@@ -230,7 +229,6 @@
     triggers.forEach((t) => t.setAttribute("aria-expanded", String(t === trigger)));
     megaEl.setAttribute("aria-hidden", "false");
     header.classList.add("menu-open");
-    header.classList.remove("is-hidden");
     placePill(trigger);
     mega.open = true;
     mega.current = name;
@@ -303,7 +301,6 @@
     mm.setAttribute("aria-hidden", String(!open));
     document.body.classList.toggle("mm-open", open);
     document.body.style.overflow = open ? "hidden" : "";
-    header.classList.remove("is-hidden");
   };
   burger.addEventListener("click", () => setMobile(burger.getAttribute("aria-expanded") !== "true"));
   $$("a", mm).forEach((a) => a.addEventListener("click", () => setMobile(false)));
