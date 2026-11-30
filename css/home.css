@@ -35,7 +35,7 @@
 .hm-hero .hm-video{opacity:1;filter:none}
 .hm-hero .hero-bg .blob,.hm-hero .hero-grain{display:none}
 /* accent overlay on top of the video */
-.hm-hero .hero-bg::after{z-index:1;background:rgba(46,184,149,.12)}
+.hm-hero .hero-bg::after{z-index:1;background:rgba(4,77,114,.12)}
 
 /* hero illustration: layered glass cards */
 .hx{position:relative;width:min(100%,660px);margin-left:auto;perspective:1400px}
