@@ -879,5 +879,4 @@ html.boot .site-header,html.boot .site-header::before,html.boot .header-inner,ht
 /* ---------- Page to page: crossfade instead of a white flash ---------- */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
-.site-header{view-transition-name:site-header}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
