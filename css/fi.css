@@ -130,3 +130,15 @@
 .fi-stats>:nth-child(3){--ic:#5A4BD1;--g:linear-gradient(155deg,#5A4BD1,#2B2580)}
 .fi-stats>:nth-child(4){--ic:#E0803F;--g:linear-gradient(155deg,#E0803F,#9A4515)}
 @media (max-width:760px){.fi-stats .ic-tile{top:24px;right:24px}}
+
+/* Elbow wires: platform card middle to FRIDA hub middle (drawn by fi.js on wide screens) */
+.fi-net{position:relative}
+.fi-net-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:none}
+.fi-net-wires path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fi-net-wires circle{stroke:#fff;stroke-width:2}
+@media (min-width:1101px){
+  .fi-net.has-wires .fi-net-wires{display:block}
+  .fi-net.has-wires .fi-net-x{visibility:hidden}
+}
+.fi-net-plat h3{display:flex;align-items:center;gap:10px}
+.fi-net-flag{flex:none;width:28px;height:21px;border-radius:5px;object-fit:cover;box-shadow:0 0 0 1px rgba(20,27,52,.16)}

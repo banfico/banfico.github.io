@@ -681,6 +681,33 @@
     });
   }
 
+  /* ---------- FAQ: smooth accordion, one answer open, fixed height ---------- */
+  const faq = $("[data-faq]");
+  if (faq) {
+    const items = $$(".fa-item", faq);
+    const setOpen = (it, on) => { it.classList.toggle("is-open", on); $(".fa-q", it).setAttribute("aria-expanded", String(on)); };
+    items.forEach((it) => $(".fa-q", it).addEventListener("click", () => {
+      const on = !it.classList.contains("is-open");
+      items.forEach((o) => setOpen(o, o === it && on));
+    }));
+    // reserve the height of the longest answer so the card never jumps
+    const fit = () => {
+      const was = items.map((it) => it.classList.contains("is-open"));
+      faq.classList.add("measuring");
+      faq.style.minHeight = "";
+      let max = 0;
+      items.forEach((it) => { items.forEach((o) => o.classList.toggle("is-open", o === it)); max = Math.max(max, faq.offsetHeight); });
+      items.forEach((it, i) => it.classList.toggle("is-open", was[i]));
+      void faq.offsetHeight;
+      faq.classList.remove("measuring");
+      faq.style.minHeight = max + "px";
+    };
+    fit();
+    let rt = 0;
+    addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fit, 150); });
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+
   /* ---------- Boot done: let transitions run from here on ---------- */
   const unboot = () => document.documentElement.classList.remove("boot");
   requestAnimationFrame(() => requestAnimationFrame(unboot));
