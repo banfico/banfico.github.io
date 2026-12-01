@@ -259,6 +259,7 @@
       mega.openTimer = setTimeout(() => openMenu(t.dataset.menu), mega.open ? 0 : 70);
     });
     t.addEventListener("click", () => {
+      if (t.dataset.href && isDesktopNav()) { location.href = t.dataset.href; return; }
       if (mega.current === t.dataset.menu) closeMenu(true);
       else openMenu(t.dataset.menu);
     });

@@ -46,7 +46,7 @@
 .td-layers{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
 .td-layers li{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:14px;font-size:14px;color:var(--ink);background:var(--pale)}
 .td-layers svg{width:18px;height:18px;color:var(--primary)}
-.td-chart{padding:28px 28px 20px;border-radius:28px;background:var(--pale)}
+.td-chart{padding:28px 28px 60px;border-radius:28px;background:var(--pale)}
 .td-legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:var(--muted)}
 .td-legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
 .td-legend .sep,.td-bars .bar.sep{background:#C9D0D6}
@@ -245,7 +245,7 @@
   .hp-mark{top:24px;right:24px;width:48px}
   .td-schemes li{font-size:12px;height:28px}
   .td-cost{padding:24px;gap:28px}
-  .td-chart{padding:20px 16px 16px}
+  .td-chart{padding:20px 16px 52px}
   .td-bars{height:200px;gap:12px}
   .td-group small{font-size:12px}
   .td-repeat .uc-card{min-height:0}
