@@ -1001,3 +1001,19 @@ html.modal-open{overflow:hidden}
   .fa-q{padding:18px 16px;font-size:16px}
   .fa-a p{padding:0 16px 18px}
 }
+
+
+/* ---------- Password screen (published site) ---------- */
+html.locked body>*:not(.gate){display:none!important}
+html.locked body{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:var(--pale)}
+.gate-card{display:flex;flex-direction:column;align-items:flex-start;gap:16px;width:100%;max-width:420px;padding:40px;border-radius:var(--radius-lg);background:#fff;box-shadow:0 30px 60px -30px rgba(20,27,52,.25)}
+.gate-card img{margin-bottom:8px}
+.gate-card h1{font-size:32px;line-height:1.15;font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+.gate-card>p{font-size:16px;line-height:1.55;color:var(--muted)}
+.gate-field{display:flex;flex-direction:column;gap:8px;width:100%;font-size:14px;font-weight:500;color:var(--ink)}
+.gate-field input{height:52px;padding:0 16px;border:1px solid transparent;border-radius:14px;background:var(--pale);font:inherit;font-size:16px;font-weight:400;color:var(--ink);outline:none;transition:border-color .2s,background-color .2s}
+.gate-field input:focus{border-color:var(--primary);background:#fff}
+.gate-err{min-height:1.4em;margin-top:-8px;font-size:14px;color:#D9534F}
+.gate-card .btn{width:100%;justify-content:center}
+@media (max-width:760px){.gate-card{padding:28px 24px}}
