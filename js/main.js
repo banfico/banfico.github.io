@@ -112,7 +112,7 @@
     const t0 = performance.now(), dur = 1400;
     const tick = (t) => {
       const p = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.round(end * e) + (p === 1 ? suffix : "");
+      el.textContent = Math.round(end * e) + suffix;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -121,17 +121,14 @@
     if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
   }), { threshold: 0.6 });
   /* start counters at 0 so the final figure never flashes before counting */
-  $$("main [data-count]").forEach((el) => { if (!noMotion()) el.textContent = "0"; cio.observe(el); });
+  $$("main [data-count]").forEach((el) => { if (!noMotion()) el.textContent = "0" + (el.dataset.suffix || ""); cio.observe(el); });
 
   /* ---------- Scroll: progress, header state, parallax ---------- */
   const header = $("[data-header]");
-  const progress = $(".scroll-progress span");
   const parallax = $$("[data-parallax]");
   let ticking = false;
   const onScroll = () => {
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
     header.classList.toggle("is-scrolled", y > 0);
     if (!noMotion()) parallax.forEach((img) => {
       const r = img.parentElement.getBoundingClientRect();
@@ -259,7 +256,8 @@
       mega.openTimer = setTimeout(() => openMenu(t.dataset.menu), mega.open ? 0 : 70);
     });
     t.addEventListener("click", () => {
-      if (t.dataset.href && isDesktopNav()) { location.href = t.dataset.href; return; }
+      // sections have no page of their own: on desktop the trigger only opens its menu
+      if (isDesktopNav()) { if (mega.current !== t.dataset.menu) openMenu(t.dataset.menu); return; }
       if (mega.current === t.dataset.menu) closeMenu(true);
       else openMenu(t.dataset.menu);
     });
@@ -310,23 +308,25 @@
   }));
   addEventListener("resize", () => { if (isDesktopNav() && mm.classList.contains("is-open")) setMobile(false); });
 
-  /* ---------- Hero: card tilt ---------- */
-  const heroCard = $(".hero-card");
-  const tilt = $("[data-tilt]");
-  if (finePointer && heroCard && tilt) {
-    heroCard.addEventListener("pointermove", (e) => {
-      if (noMotion()) return;
-      const tr = tilt.getBoundingClientRect();
-      const tx = (e.clientX - tr.left) / tr.width - 0.5, ty = (e.clientY - tr.top) / tr.height - 0.5;
-      tilt.style.setProperty("--ry", (tx * 7).toFixed(2) + "deg");
-      tilt.style.setProperty("--rx", (ty * -7).toFixed(2) + "deg");
-      tilt.style.setProperty("--gx", ((tx + 0.5) * 100).toFixed(1) + "%");
-      tilt.style.setProperty("--gy", ((ty + 0.5) * 100).toFixed(1) + "%");
-    });
-    heroCard.addEventListener("pointerleave", () => {
-      tilt.style.setProperty("--rx", "0deg");
-      tilt.style.setProperty("--ry", "0deg");
-    });
+  /* ---------- Hero: fit the illustration into its fixed box on narrow screens ---------- */
+  const fitVis = $(".pr-hero .hero-visual");
+  if (fitVis) {
+    const narrow = matchMedia("(max-width:1100px)");
+    const fit = () => {
+      fitVis.style.scale = ""; fitVis.style.translate = "";
+      if (!narrow.matches) return;
+      const box = fitVis.clientHeight;
+      const kids = [...fitVis.children];
+      fitVis.style.height = "auto";
+      const h = Math.max(...kids.map((k) => k.offsetTop + k.offsetHeight), fitVis.scrollHeight);
+      fitVis.style.height = "";
+      const s = Math.min(1, box / h);
+      fitVis.style.scale = s.toFixed(4);
+      fitVis.style.translate = `0 ${Math.max(0, (box - h * s) / 2).toFixed(1)}px`;
+    };
+    fit();
+    addEventListener("resize", fit);
+    document.fonts && document.fonts.ready.then(fit);
   }
 
   /* ---------- Hero: live verification sequence ---------- */
@@ -410,26 +410,6 @@
     if (e.isIntersecting) { if (stepIdx < 0) setTimeout(() => setStep(0), 500); cycleSteps(); }
     else clearInterval(stepTimer);
   }), { threshold: 0.35 }).observe(stepsWrap);
-  }
-
-  /* ---------- Gateway: cycle the active route ---------- */
-  if ($("[data-gateway]")) {
-  const gw = $("[data-gateway]");
-  const gwReq = $("[data-gw-req]", gw);
-  const gwTiles = $$(".gw-tile", gw);
-  let gwIdx = 0, gwTimer = 0;
-  const gwStep = () => {
-    if (noMotion()) return;
-    const tile = gwTiles[gwIdx++ % gwTiles.length];
-    gwReq.classList.toggle("ping", false); void gwReq.offsetWidth; gwReq.classList.toggle("ping", true);
-    gwTiles.forEach((t) => t.classList.toggle("is-on", t === tile));
-  };
-  new IntersectionObserver((es) => es.forEach((e) => {
-    clearInterval(gwTimer);
-    if (e.isIntersecting) { setTimeout(gwStep, 900); gwTimer = setInterval(gwStep, 2400); }
-    else gwTiles.forEach((t) => t.classList.toggle("is-on", false));
-  }), { threshold: 0.3 }).observe(gw);
-  gwTiles.forEach((t, i) => t.addEventListener("mouseenter", () => { clearInterval(gwTimer); gwIdx = i; gwStep(); gwTimer = setInterval(gwStep, 2400); }));
   }
 
   let rz = 0;

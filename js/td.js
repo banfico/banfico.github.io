@@ -49,19 +49,19 @@
   const roles = [
     { title: "For banks and ASPSPs", tone: "banks",
       before: "Every third-party provider request means manually checking certificates against EU Trust Lists and authorisation against dozens of national registers, or building the infrastructure to do it automatically.",
-      after: "One API call tells you whether a TPP is authorised and its certificate is valid. You get the answer in real time, with no infrastructure to run and 24/7 support behind it." },
+      after: "TPP authorisation and certificate validity confirmed in one real-time call, with no infrastructure to run." },
     { title: "For PSPs and EMIs", tone: "corp",
       before: "PSPs and EMIs carry the same compliance obligations as large banks, with a fraction of their technical team, capacity and budget.",
-      after: "Enterprise-grade TPP validation as a fully managed service, at a fair price." },
+      after: "The same compliance obligations as large banks, met through a fully managed service at a fair price." },
     { title: "For central banks", tone: "cb",
       before: "Every new national scheme adds another directory, another onboarding process and another set of records to oversee.",
-      after: "One authoritative view of every participant across the national ecosystem, with new schemes launched on a foundation that already works." },
+      after: "One authoritative view of every participant, with new national schemes launched on a foundation that already works." },
     { title: "For scheme operators", tone: "scheme",
       before: "Launching a new scheme means repeating onboarding, technical setup and support processes for participants you already know.",
-      after: "Launch every new scheme faster and at lower cost by reusing verified participants, credentials and workflows from the Trust Directory." },
+      after: "Faster, cheaper launches by reusing verified participants, credentials and workflows." },
     { title: "For regulators", tone: "reg",
       before: "Regulatory decisions take time to reach every scheme, leaving gaps where a suspended entity can still operate.",
-      after: "Suspensions and withdrawals take effect across every scheme at once, backed by a consistent audit trail." }
+      after: "Suspensions and withdrawals take effect across every scheme at once, with a consistent audit trail." }
   ];
   const rw = $("[data-roles]");
   if (rw) {
@@ -135,18 +135,6 @@
       timers.push(start);
       first = false;
     }), { threshold: 0.2 }).observe(mx);
-  }
-
-  /* ---------- Delivers: certificate lifecycle and schemes ---------- */
-  const life = $$(".td-life li");
-  if (life.length) {
-    let i = 0;
-    whileVisible(life[0].closest(".td-viz"), () => { i = (i + 1) % life.length; life.forEach((l, k) => l.classList.toggle("on", k === i)); }, 1400);
-  }
-  const multi = $$(".td-multi span");
-  if (multi.length) {
-    let i = -1;
-    whileVisible(multi[0].closest(".td-viz"), () => { i = (i + 1) % multi.length; multi.forEach((m, k) => m.classList.toggle("on", k === i)); }, 900);
   }
 
 })();

@@ -49,7 +49,13 @@
       let x = xs[xs.length - 1];
       if (now <= ds[0]) x = xs[0];
       else for (let k = 0; k < ds.length - 1; k++) {
-        if (now < ds[k + 1]) { x = xs[k] + (xs[k + 1] - xs[k]) * (now - ds[k]) / (ds[k + 1] - ds[k]); break; }
+        if (now < ds[k + 1]) {
+          x = xs[k] + (xs[k + 1] - xs[k]) * (now - ds[k]) / (ds[k + 1] - ds[k]);
+          // keep the Today marker clear of the milestone dots on either side
+          const GAP = 28;
+          if (xs[k + 1] - xs[k] > GAP * 2) x = Math.min(Math.max(x, xs[k] + GAP), xs[k + 1] - GAP);
+          break;
+        }
       }
       tl.style.setProperty("--now", (x / t.width * 100).toFixed(2) + "%");
     };
