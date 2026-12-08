@@ -167,11 +167,15 @@
 
 /* ---------- Banks: beyond the mandate (dark) ---------- */
 .ws-gain{display:grid;gap:48px}
-.ws-gain-copy{display:flex;justify-content:space-between;align-items:flex-end;gap:56px}
+/* title with its button on the left, lede on the right, both ending on the button line */
+.ws-gain-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title side" "btn side";column-gap:56px;row-gap:24px;align-items:end}
+.ws-gain-title{grid-area:title}
+.ws-gain-side{grid-area:side}
+.ws-gain-btn{grid-area:btn;justify-self:start}
 .ws-gain-title{display:flex;flex-direction:column;gap:16px}
 .ws-gain-title .pp-kicker{margin:0}
-.ws-gain-side{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:400px}
-.ws-gain-side .block-lede{font-size:17px}
+.ws-gain-side{max-width:380px}
+.ws-gain-side .block-lede{font-size:17px;max-width:none}
 .ws-gain-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .ws-gain-list li{grid-column:span 2;display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);transition:opacity .8s var(--ease-out),transform 1s var(--ease-out),translate .6s var(--ease-out),background-color .4s,border-color .4s;transition-delay:calc(var(--i,0)*70ms),calc(var(--i,0)*70ms),0s,0s,0s}
 .ws-gain-list li:nth-child(n+4){grid-column:span 3}
@@ -266,7 +270,7 @@
   .ws-prow{gap:24px}
   .ws-prow-side .ws-prow-text{padding-top:0}
   .ws-prow-side{padding:4px 28px 28px}
-  .ws-gain-copy{gap:32px}
+  .ws-gain-copy{column-gap:32px}
   .ws-gain-side{max-width:320px}
   .ws-gain-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ws-gain-list li,.ws-gain-list li:nth-child(n+4){grid-column:auto}
@@ -299,7 +303,7 @@
   .ws-keycard,.ws-prow,.ws-feat-copy,.ws-feat-viz{padding:24px;border-radius:24px}
   .ws-key-stats{gap:24px}
   .ws-prow{gap:28px}
-  .ws-gain-copy{flex-direction:column;align-items:flex-start;gap:20px}
+  .ws-gain-copy{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "side" "btn";row-gap:20px}
   .ws-gain-side{max-width:none}
   .ws-gain-list{grid-template-columns:1fr}
   .ws-prow-stats{grid-auto-flow:row;grid-template-columns:1fr;gap:24px}
@@ -485,7 +489,7 @@
 .ws-pr-text p{font-size:16px;line-height:1.65;color:var(--muted)}
 .ws-pr-main .btn{margin-top:auto}
 .ws-pr-main .ws-pr-text+.btn{margin-top:12px}
-.ws-pr-side{display:flex;flex-direction:column;gap:32px;padding:36px;border-radius:28px;background:#fff}
+.ws-pr-side{display:flex;flex-direction:column;gap:32px;padding:36px;border-radius:24px;background:#fff}
 .ws-pr-k{margin-bottom:16px;font-size:14px;color:var(--muted)}
 .ws-pr-side .ws-checks{margin:0;gap:14px}
 .ws-pr-side .ws-checks li{align-items:flex-start;font-size:16px;line-height:1.45}
@@ -518,9 +522,9 @@
 .ws-pr-side .ws-checks li{color:#fff}
 .ws-pr-side .ws-checks svg{background:rgba(255,255,255,.16);color:#7FE0C6}
 .ws-pr-side .ws-pr-bey{color:rgba(255,255,255,.85)}
-/* accent panel always on the left */
+/* accent panel always on the left, half and half with the copy */
 @media (min-width:1101px){
-  .ws-pr{grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding:12px 48px 12px 12px}
+  .ws-pr{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 48px 12px 12px}
   .ws-pr-side{order:-1}
 }
 @media (max-width:760px){ .ws-pr-mark{top:20px;right:20px;width:48px} .ws-pr-stat{padding-right:56px} }
@@ -596,3 +600,8 @@
 /* captions: fixed two-line breaks, never wrap further */
 .ws-prow5 b{white-space:nowrap;max-width:none!important}
 @media (min-width:1301px){ .ws-prow5{grid-template-columns:repeat(5,max-content)} }
+
+@media (max-width:760px){ .ws-feat-viz .ws-card{border-radius:16px} }
+/* phones: the status pill drops under the title instead of squeezing it */
+@media (max-width:760px){ .ws-card-head{flex-wrap:wrap;row-gap:12px} .ws-card-head>span:not(.ws-pill){flex-basis:calc(100% - 56px)} .ws-card-head>.ws-pill{margin-left:56px} }
+@media (max-width:760px){ .ws-row{grid-template-columns:minmax(0,1fr);row-gap:8px} .ws-row>.ws-pill{justify-self:start} }

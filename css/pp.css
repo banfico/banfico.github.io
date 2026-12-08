@@ -166,7 +166,7 @@
 .cmp-head .cmp-b img{width:28px;height:28px}
 .cmp-row:nth-of-type(1)>span{grid-row:1}.cmp-row:nth-of-type(2)>span{grid-row:2}.cmp-row:nth-of-type(3)>span{grid-row:3}.cmp-row:nth-of-type(4)>span{grid-row:4}.cmp-row:nth-of-type(5)>span{grid-row:5}
 .cmp-row>span:nth-child(1){grid-column:1}.cmp-row>span:nth-child(2){grid-column:2}.cmp-row>span:nth-child(3){grid-column:3}.cmp-row>span:nth-child(4){grid-column:4}
-.cmp-hl{position:relative;grid-column:4;grid-row:1/6;z-index:-1;border-radius:32px;overflow:hidden;isolation:isolate;background:var(--g-blue);box-shadow:0 30px 60px -28px rgba(4,40,90,.7)}
+.cmp-hl{position:relative;grid-column:4;grid-row:1/6;z-index:-1;border-radius:28px;overflow:hidden;isolation:isolate;background:var(--g-blue);box-shadow:0 30px 60px -28px rgba(4,40,90,.7)}
 .cmp-hl::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.85;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:180px 180px}
 .cmp-note{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
 
@@ -313,7 +313,7 @@
   .f3-notes{grid-template-columns:1fr}
   .cmp{grid-template-columns:minmax(0,.9fr) repeat(3,minmax(0,1fr))}
   .cmp-row>span{padding:16px;font-size:14px}
-  .ic-regs,.ic-int{grid-template-columns:1fr}
+  .ic-regs,.ic-int{grid-template-columns:minmax(0,1fr)}
   .ic-int-copy{position:relative;top:auto}
   .ic-change{flex-direction:column;align-items:flex-start;gap:16px}
 }
@@ -434,3 +434,5 @@
   .ic-beyond{margin-top:40px}
   .ic-sub{font-size:20px}
 }
+@media (max-width:760px){ .ob-trust{display:none} }
+@media (max-width:760px){ .ic-int-copy .btn{max-width:100%;height:auto;min-height:var(--h);padding-block:12px;white-space:normal;line-height:1.25} }

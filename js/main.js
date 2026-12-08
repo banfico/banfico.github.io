@@ -308,26 +308,33 @@
   }));
   addEventListener("resize", () => { if (isDesktopNav() && mm.classList.contains("is-open")) setMobile(false); });
 
-  /* ---------- Hero: fit the illustration into its fixed box on narrow screens ---------- */
-  const fitVis = $(".pr-hero .hero-visual");
-  if (fitVis) {
-    const narrow = matchMedia("(max-width:1100px)");
-    const fit = () => {
-      fitVis.style.scale = ""; fitVis.style.translate = "";
-      if (!narrow.matches) return;
-      const box = fitVis.clientHeight;
-      const kids = [...fitVis.children];
-      fitVis.style.height = "auto";
-      const h = Math.max(...kids.map((k) => k.offsetTop + k.offsetHeight), fitVis.scrollHeight);
-      fitVis.style.height = "";
-      const s = Math.min(1, box / h);
-      fitVis.style.scale = s.toFixed(4);
-      fitVis.style.translate = `0 ${Math.max(0, (box - h * s) / 2).toFixed(1)}px`;
+  /* ---------- Platform list as a dropdown on phones (.plat.pl-drop) ----------
+     Only the current item shows; a tap on it opens the list over the stage, a tap on any item
+     (picked by the page's own click handler, which runs first) closes it. */
+  const dropPhone = matchMedia("(max-width:760px)");
+  $$(".pl-drop").forEach((drop) => {
+    const lists = $(".pl-lists", drop);
+    const setOpen = (list, open) => {
+      if (open) {
+        lists.style.height = lists.offsetHeight + "px";
+        list.style.top = list.offsetTop - 8 + "px"; // its 8px padding keeps the current item in place
+      } else { lists.style.height = ""; list.style.top = ""; }
+      list.classList.toggle("is-open", open);
+      $$(".pl-item", list).forEach((x) => x.removeAttribute("aria-expanded"));
+      const act = $(".pl-item.is-active", list);
+      if (act && dropPhone.matches) act.setAttribute("aria-expanded", String(open));
     };
-    fit();
-    addEventListener("resize", fit);
-    document.fonts && document.fonts.ready.then(fit);
-  }
+    const closeAll = () => $$(".pl-list.is-open", drop).forEach((l) => setOpen(l, false));
+    drop.addEventListener("click", (e) => {
+      const item = e.target.closest(".pl-item");
+      if (!item || !dropPhone.matches) return;
+      const list = item.parentElement;
+      setOpen(list, !list.classList.contains("is-open"));
+    });
+    document.addEventListener("click", (e) => { if (!drop.contains(e.target.closest(".pl-list"))) closeAll(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+    dropPhone.addEventListener("change", closeAll);
+  });
 
   /* ---------- Hero: live verification sequence ---------- */
   if ($("[data-verify]")) {

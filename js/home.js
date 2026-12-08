@@ -125,9 +125,11 @@
       if (instant) apply();
       else { head.classList.add("swap"); setTimeout(() => { apply(); head.classList.remove("swap"); }, 220); }
     };
+    /* on phones the list is a dropdown (main.js, .pl-drop): hovering must not switch products there */
+    const phone = matchMedia("(max-width:760px)");
     $$(".pl-item", plat).forEach((item) => {
       item.addEventListener("click", () => activate(item));
-      item.addEventListener("mouseenter", () => activate(item));
+      item.addEventListener("mouseenter", () => { if (!phone.matches) activate(item); });
     });
     // switching tabs shows another list: start from its first product
     const tones = $$(".pl-bg", stage);

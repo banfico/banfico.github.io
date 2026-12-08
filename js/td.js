@@ -91,7 +91,8 @@
     fill(roles[0]);
     items.forEach((b, i) => {
       b.addEventListener("click", () => show(i));
-      if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.addEventListener("mouseenter", () => show(i));
+      // on phones the list is a dropdown (main.js, .pl-drop): hovering must not switch roles there
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.addEventListener("mouseenter", () => { if (!matchMedia("(max-width:760px)").matches) show(i); });
       b.addEventListener("keydown", (e) => {
         const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         if (step) { e.preventDefault(); show((i + step + items.length) % items.length, true); }

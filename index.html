@@ -10,8 +10,8 @@
   <title>Banfico | Account verification, identity and open banking</title>
   <meta name="description" content="Secure your payments. Verify accounts, connect institutions and bring confidence to open banking across every connection and every market.">
   <link rel="preload" href="assets/fonts/noto-sans-hk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=83">
-  <link rel="stylesheet" href="css/home.css?v=51">
+  <link rel="stylesheet" href="css/style.css?v=91">
+  <link rel="stylesheet" href="css/home.css?v=62">
   <link rel="icon" href="assets/logos/mark.svg">
 </head>
 <body>
@@ -320,12 +320,13 @@
       <p class="block-lede reveal">Give every connection the checks it needs, <b>from payee details to regulated third-party access.</b></p>
     </div>
 
-    <div class="plat reveal">
+    <div class="plat pl-drop reveal">
       <div class="pl-lists">
         <div class="ul-tabs pl-tabs" role="tablist" aria-label="Who the platform is for" data-tabs="platform">
           <span class="ul-ind" aria-hidden="true"></span>
           <button role="tab" aria-selected="true" aria-controls="pl-banks" id="t-pl-banks">For banks</button><button role="tab" aria-selected="false" aria-controls="pl-cb" id="t-pl-cb" tabindex="-1">Central banks</button><button role="tab" aria-selected="false" aria-controls="pl-corp" id="t-pl-corp" tabindex="-1">Corporates</button><button role="tab" aria-selected="false" aria-controls="pl-reg" id="t-pl-reg" tabindex="-1">Regulators</button>
         </div>
+        <p class="pl-pick" aria-hidden="true">Select a product</p>
         <div class="pl-list" role="tabpanel" id="pl-banks" aria-labelledby="t-pl-banks">
           <button class="pl-item is-active" type="button" data-slide="av" data-title="The right recipient.&lt;br&gt;Before you press send." data-text="Check account and payee details before money moves." data-href="avs.html">
             <span class="pl-ic"><svg><use href="#i-user-search"/></svg></span>
@@ -433,9 +434,13 @@
               <div class="api-tags"><span>Account information</span><span>Payment initiation</span><span>Consents</span></div>
             </div></div>
           <div class="pl-slide" data-slide="fraud"><div class="fx">
-              <svg class="fx-lines" viewBox="0 0 400 220">
+              <svg class="fx-lines fx-h" viewBox="0 0 400 220">
                 <path d="M40 30C130 30 140 110 200 110"/><path d="M40 110H200"/><path d="M40 190C130 190 140 110 200 110"/><path d="M200 110H360"/>
                 <path pathLength="100" class="fx-flow" d="M40 30C130 30 140 110 200 110"/><path pathLength="100" class="fx-flow" style="animation-delay:-.7s" d="M40 110H200"/><path pathLength="100" class="fx-flow" style="animation-delay:-1.4s" d="M40 190C130 190 140 110 200 110"/><path pathLength="100" class="fx-flow out" d="M200 110H360"/>
+              </svg>
+              <svg class="fx-lines fx-v" viewBox="0 0 280 300">
+                <path d="M46 24C46 96 140 84 140 150"/><path d="M140 24V150"/><path d="M234 24C234 96 140 84 140 150"/><path d="M140 150V272"/>
+                <path pathLength="100" class="fx-flow" d="M46 24C46 96 140 84 140 150"/><path pathLength="100" class="fx-flow" style="animation-delay:-.7s" d="M140 24V150"/><path pathLength="100" class="fx-flow" style="animation-delay:-1.4s" d="M234 24C234 96 140 84 140 150"/><path pathLength="100" class="fx-flow out" d="M140 150V272"/>
               </svg>
               <span class="fx-src f1">Report</span><span class="fx-src f2">Report</span><span class="fx-src f3">Report</span>
               <span class="fx-hub"><img src="assets/logos/mark-white.svg" alt=""></span>
@@ -697,7 +702,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=38"></script>
-<script src="js/home.js?v=27"></script>
+<script src="js/main.js?v=40"></script>
+<script src="js/home.js?v=30"></script>
 </body>
 </html>

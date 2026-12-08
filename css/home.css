@@ -288,6 +288,7 @@
 /* fraud intelligence flow */
 .fx{position:relative;width:min(100%,400px);aspect-ratio:400/220}
 .fx-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fx-v{display:none}
 .fx-lines path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5}
 .fx-lines .fx-flow{stroke:#9FEBD5;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:18 100;animation:flow 2.1s linear infinite;filter:drop-shadow(0 0 5px rgba(46,184,149,.8))}
 .fx-lines .fx-flow.out{stroke:#fff;animation-duration:1.4s}
@@ -388,7 +389,7 @@
 .ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ins-card{display:flex;flex-direction:column;padding:12px;transition:box-shadow .5s,opacity .8s var(--ease-out),transform 1s var(--ease-out)}
 .ins-card:hover{box-shadow:var(--shadow-md)}
-.ins-cover{position:relative;display:block;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:var(--pale)}
+.ins-cover{position:relative;display:block;aspect-ratio:16/10;border-radius:calc(var(--radius-lg) - 12px);overflow:hidden;background:var(--pale)}
 .ins-cover img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
 .ins-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,30,45,.28));opacity:0;transition:opacity .5s}
 .ins-card:hover .ins-cover img{transform:scale(1.06)}
@@ -468,11 +469,11 @@
 }
 @media (max-width:1100px){
   .hx-who{gap:8px;padding:12px 8px}
-  .hm-hero .hero-card{flex-direction:column;align-items:stretch;justify-content:center}
+  .hm-hero .hero-card{min-height:0;flex-direction:column;align-items:stretch;justify-content:center}
   .hm-certs{position:relative;bottom:auto;flex-wrap:wrap;padding-bottom:40px}
   .hm-certs-row{flex-wrap:wrap;row-gap:16px}
   .hx{margin:0 auto}
-  .hm-hero .hero-grid{grid-template-columns:1fr;padding-block:80px 56px}
+  .hm-hero .hero-grid{grid-template-columns:1fr;padding-block:72px}
   .stats-head{flex-direction:column;align-items:flex-start;gap:20px}
   .nb{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:16px}
   .nb-neck{display:none}
@@ -492,7 +493,7 @@
   .hx-speed,.hx-dir{order:2}
   .hx-pay{padding:16px}
   .hx-amount b{font-size:22px}
-  .hm-hero .hero-grid{padding-block:56px 48px}
+  .hm-hero .hero-grid{padding-block:56px}
   .hm-title{font-size:56px}
   .hm-hero .hero-lede{font-size:16px}
   .hm-ctas .btn{flex:1 1 auto;justify-content:center}
@@ -525,3 +526,22 @@
   .ins-grid{grid-template-columns:1fr}
   .ins-grid>:last-child{grid-column:auto}
 }
+
+/* ---------- Platform on phones: audience chips above the product dropdown (dropdown itself: .pl-drop in style.css) ---------- */
+@media (max-width:760px){
+  #platform .pl-tabs{flex-wrap:wrap;gap:8px;margin:0 0 12px;border-bottom:0;overflow:visible}
+  #platform .pl-tabs .ul-ind{display:none}
+  #platform .pl-tabs button{height:40px;padding:0 16px;border-radius:999px;background:#F2F2F2;color:var(--muted);transition:background-color .3s,color .3s}
+  #platform .pl-tabs button[aria-selected="true"]{background:var(--primary);color:#fff}
+  #platform .pl-pick{margin-top:20px}
+  /* the fraud scene turns vertical: reports along the top, the hub in the middle, the signal below */
+  #platform .fx{width:min(100%,280px);aspect-ratio:280/300}
+  #platform .fx-h{display:none}
+  #platform .fx-v{display:block}
+  #platform .fx-src{top:8%}
+  #platform .fx-src.f1{left:16.4%}
+  #platform .fx-src.f2{left:50%}
+  #platform .fx-src.f3{left:83.6%}
+  #platform .fx-out{left:50%;top:90.7%}
+}
+@media (max-width:360px){ #platform .fx-src{padding:8px} }

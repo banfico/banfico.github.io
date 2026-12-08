@@ -330,3 +330,5 @@
 @media (max-width:760px){ .tw-rows{grid-template-columns:minmax(0,1fr)} .tw-row,.tw-row:nth-child(2){grid-column:auto;padding:28px} }
 @media (max-width:1200px){ .tw-rows{grid-template-columns:repeat(2,minmax(0,1fr))} .tw-row{grid-column:span 1} .tw-row:nth-child(2){grid-column:1/-1} }
 @media (max-width:900px){ .tw-rows{grid-template-columns:minmax(0,1fr)} .tw-row,.tw-row:nth-child(2){grid-column:auto} }
+
+@media (max-width:760px){ .td-cost .td-chart{border-radius:16px} }

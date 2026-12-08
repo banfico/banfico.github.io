@@ -279,12 +279,10 @@ main{display:block}
 .hero-visual{position:relative;perspective:1200px}
 /* product pages: one hero height on desktop */
 @media (min-width:1101px){.pr-hero .hero-card{min-height:700px}}
-/* below the two-column layout: same text block and same illustration box on every product and audience page, so every hero is one height; js/main.js scales each illustration into the box */
-@media (max-width:1100px){.pr-hero .hero-copy{min-height:420px}.pr-hero .hero-visual{height:460px;transform-origin:50% 0}}
-@media (max-width:760px){.pr-hero .hero-copy{min-height:max(400px,calc(1032px - 119vw))}.pr-hero .hero-visual{height:400px}}
+/* below the two-column layout the illustration would drop under the text: hide it */
+@media (max-width:1100px){.hero-grid>.hero-visual{display:none}}
 /* every hero illustration sits turned to the left, like the home scene */
 .hero-card .hero-visual:not(:has(.hx)){transform:perspective(1400px) rotateX(5deg) rotateY(-14deg);transform-origin:60% 50%}
-@media (max-width:760px){.hero-card .hero-visual:not(:has(.hx)){transform:none}}
 .verify-card{position:relative;max-width:520px;margin-left:auto;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 40px 80px -30px rgba(0,20,30,.6),inset 0 1px 0 rgba(255,255,255,.25);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .6s var(--ease-out);overflow:hidden}
 .verify-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px circle at var(--gx,70%) var(--gy,0%),rgba(255,255,255,.18),transparent 45%)}
 .vc-scan{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(180deg,transparent,rgba(46,184,149,.22),transparent);transform:translateY(-130%);pointer-events:none}
@@ -514,10 +512,10 @@ main{display:block}
 .pf-row input{width:100%;min-width:0;height:36px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font:inherit;font-size:12px;color:var(--ink);background:#fff;outline:none;transition:border-color .3s,box-shadow .3s;pointer-events:none}
 .pf-row input.is-typing{border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(7,91,134,.12)}
 .pf-row input::placeholder{color:#AEB9C0}
-.pf-radios{display:flex;align-items:center;gap:8px;font-size:12px}
+.pf-radios{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:12px}
+.pf-radios>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .pf-radios i{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid #C7D3D9}
 .pf-radios i.on{border:4px solid var(--primary)}
-.pf-radios i+i,.pf-radios i:nth-of-type(2){margin-left:12px}
 .pf-sort{display:flex;align-items:center;gap:8px}
 .pf-sort input{width:48px;text-align:center;padding:0 4px}
 .pf-sort b{font-weight:400;color:#AEB9C0}
@@ -582,7 +580,7 @@ main{display:block}
 /* ---------- Contact ---------- */
 .contact{margin:var(--inset)}
 .ct-shell{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border-radius:var(--radius-xl);background:#fff}
-.contact-card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:96px;min-height:680px;padding:40px;border-radius:calc(var(--radius-xl) - 8px);overflow:hidden;color:#fff;background:#0A0F18;isolation:isolate}
+.contact-card{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:96px;min-height:680px;padding:40px;border-radius:calc(var(--radius-xl) - 12px);overflow:hidden;color:#fff;background:#0A0F18;isolation:isolate}
 .contact-card::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--g-blue)}
 .contact-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:180px 180px;opacity:.85;mix-blend-mode:soft-light}
 .ct-mark{width:36px;height:36px}
@@ -766,7 +764,8 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .nav,.header-actions .btn{display:none}
   .burger{display:block}
   .header-inner{grid-template-columns:1fr auto}
-  .hero-grid{grid-template-columns:1fr;padding-block:96px 72px}
+  .hero-card{min-height:0}
+  .hero-grid{grid-template-columns:1fr;padding-block:72px}
   .verify-card{margin:0 auto}
   .bento{grid-template-columns:1fr}
   .bento-map{grid-template-columns:1fr;min-height:520px;align-items:end}
@@ -784,7 +783,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .brand img{width:96px}
   .hero{padding-top:72px}
   .hero-card{min-height:0}
-  .hero-grid{padding-block:56px 64px;gap:40px}
+  .hero-grid{padding-block:56px;gap:40px}
   .hero-title{font-size:38px}
   .vc-head{padding:20px}
   .vc-rows{padding:8px 20px}
@@ -797,7 +796,9 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .vc-chip-b{display:none}
   .logos-set{gap:48px;padding-right:48px}
   .logos-set img{height:48px}
-  .block{padding:72px 0}
+  /* a block that ends in a card closes with the side inset; one that ends in text keeps air under it */
+  .block{padding:72px 0 var(--pad)}
+  .block:has(> .container > :is(p,blockquote):last-child){padding-bottom:48px}
   .block-head{margin-bottom:40px}
   .problem-grid,.steps-grid,.uc-grid,.uc-grid-4,.bento-small{grid-template-columns:1fr}
   .risk-card,.uc-card,.adv-card{min-height:0;padding:24px}
@@ -820,7 +821,8 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .q-logo{top:24px;right:24px;width:56px}
   .q-nav{margin-top:40px}
   .q-card{padding:40px 24px 32px;min-height:440px}
-  .contact-card{min-height:0;padding:24px;gap:64px}
+  .ct-shell{border-radius:calc(var(--radius-lg) + 12px)}
+  .contact-card{min-height:0;padding:24px;gap:64px;border-radius:var(--radius-lg)}
   .cform{grid-template-columns:1fr;padding:24px 12px 12px}
   .f-top{flex-direction:column;align-items:flex-start}
   .f-tag{font-size:20px}
@@ -970,7 +972,7 @@ html.modal-open{overflow:hidden}
 
 /* ---------- FAQ (shared) ---------- */
 .fa{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;padding:12px;border-radius:40px;background:#fff}
-.fa-side{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:40px;border-radius:32px;background:var(--pale)}
+.fa-side{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:40px;border-radius:28px;background:var(--pale)}
 .fa-side .block-lede{max-width:340px;margin-top:20px}
 .fa-cta h3{font-size:20px;line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
 .fa-cta p{max-width:300px;margin:8px 0 20px;font-size:15px;line-height:1.6;color:var(--muted)}
@@ -997,7 +999,7 @@ html.modal-open{overflow:hidden}
 }
 @media (max-width:760px){
   .fa{padding:8px;border-radius:28px}
-  .fa-side{padding:24px 20px;border-radius:24px;gap:32px}
+  .fa-side{padding:24px 20px;border-radius:20px;gap:32px}
   .fa-grid{padding:4px 0 8px}
   .fa-q{padding:20px 16px;font-size:16px}
   .fa-a p{padding:0 16px 20px}
@@ -1022,3 +1024,24 @@ html.locked body{overflow:hidden}
 /* one hover lift for every card with an icon */
 .risk-card,.ext-caps li{transition:transform .6s var(--ease-out),box-shadow .5s,background-color .4s}
 .risk-card:hover,.ext-caps li:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+
+/* nested corners on phones: an inner surface never rounds more than the one around it, and a tight one follows its curve */
+@media (max-width:760px){
+  .plat{border-radius:var(--radius-xl)}
+  .pl-stage{border-radius:calc(var(--radius-xl) - 8px)}
+  .steps-flat .step{border-radius:var(--radius-lg)}
+}
+
+/* ---------- Platform list as a dropdown on phones (.plat.pl-drop) ---------- */
+.pl-pick{display:none}
+@media (max-width:760px){
+  .pl-drop .pl-pick{display:block;margin:4px 0 8px;font-size:14px;line-height:1.4;color:var(--muted)}
+  .pl-drop .pl-lists{position:relative}
+  .pl-drop .pl-list:not(.is-open) .pl-item:not(.is-active){display:none}
+  .pl-drop .pl-item{grid-template-columns:40px minmax(0,1fr) 16px}
+  .pl-drop .pl-item.is-active::after{content:"";width:8px;height:8px;margin:0 auto 4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .3s var(--ease-out),margin .3s}
+  .pl-drop .pl-list.is-open{position:absolute;left:0;right:0;z-index:5;padding:8px;border-radius:28px;background:#fff;box-shadow:0 24px 56px -12px rgba(4,77,114,.32)}
+  .pl-drop .pl-list.is-open .pl-item.is-active::after{transform:rotate(-135deg);margin:4px auto 0}
+  .pl-drop .pl-list.is-open .pl-item:hover{background:#F7F7F7}
+  .pl-drop .pl-list.is-open .pl-item.is-active{background:#F2F2F2}
+}
