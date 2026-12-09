@@ -8,7 +8,7 @@
   const mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const noMotion = () => mqReduce.matches || html.classList.contains("no-motion");
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const isDesktopNav = () => window.matchMedia("(min-width: 1101px)").matches;
+  const isDesktopNav = () => window.matchMedia("(min-width:1025px)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- Menu layout: full width (default) or compact via ?menu=compact ---------- */
@@ -311,7 +311,7 @@
   /* ---------- Platform list as a dropdown on phones (.plat.pl-drop) ----------
      Only the current item shows; a tap on it opens the list over the stage, a tap on any item
      (picked by the page's own click handler, which runs first) closes it. */
-  const dropPhone = matchMedia("(max-width:760px)");
+  const dropPhone = matchMedia("(max-width:767px)");
   $$(".pl-drop").forEach((drop) => {
     const lists = $(".pl-lists", drop);
     const setOpen = (list, open) => {
@@ -344,11 +344,18 @@
     pill: $("[data-v-pill]", vc), result: $("[data-v-result]", vc),
     foot: $("[data-v-foot]", vc), footSub: $("[data-v-foot-sub]", vc),
   };
-  const checks = [
-    { name: "Jonathan Smith", iban: "GB29 NWBK XXXX XXXX 9268 19", state: "match", label: "Match", foot: "Name and account verified.", footSub: "Safe to proceed with payment." },
-    { name: "Rheinwerk Logistik", iban: "DE89 3704 XXXX XXXX 0130 00", state: "close", label: "Close match", foot: "Did you mean Rheinwerk Logistik GmbH?", footSub: "Review the name before you pay." },
-    { name: "Lakeside Medical Inc.", iban: "US 021X XXX 89 / XXX 4521", state: "match", label: "Match", foot: "Beneficiary confirmed by the responding bank.", footSub: "Safe to proceed with payment." },
-  ];
+  // copy lives in the hidden .vc-src block of the card, so it is edited in the HTML
+  const src = $(".vc-src", vc);
+  const msg = (k, fb) => { const el = src && $(`[data-msg="${k}"]`, src); return el ? el.textContent.trim() : fb; };
+  const checks = src ? $$("li", src).map((li) => {
+    const c = (k) => { const el = $(`[data-c="${k}"]`, li); return el ? el.textContent.trim() : ""; };
+    return { name: c("name"), iban: c("iban"), state: li.dataset.state || "match", label: c("label"), foot: c("foot"), footSub: c("foot-sub") };
+  }) : [];
+  const M = {
+    subChecking: msg("sub-checking", "Checking payee details"), subDone: msg("sub-done", "Account check completed"),
+    footChecking: msg("foot-checking", "Verification in progress"), footSubChecking: msg("foot-sub-checking", ""),
+    waiting: msg("waiting", "Waiting"), checking: msg("checking", "Checking"),
+  };
   const swapText = async (el, text) => {
     el.classList.add("fade-swap"); await sleep(220); el.textContent = text; el.classList.remove("fade-swap");
   };
@@ -362,23 +369,23 @@
     const token = (heroToken = { dead: false });
     let i = 0;
     await sleep(2600);
-    while (!token.dead) {
+    while (!token.dead && checks.length) {
       if (noMotion()) { await sleep(1000); continue; }
       const c = checks[++i % checks.length];
       vc.classList.remove("is-match");
       v.pill.dataset.state = "idle";
-      v.result.textContent = "Waiting";
-      await Promise.all([swapText(v.sub, "Checking payee details"), swapText(v.foot, "Verification in progress"), swapText(v.footSub, "Routing to the right responder.")]);
+      v.result.textContent = M.waiting;
+      await Promise.all([swapText(v.sub, M.subChecking), swapText(v.foot, M.footChecking), swapText(v.footSub, M.footSubChecking)]);
       await typeInto(v.name, c.name, 38, token);
       await typeInto(v.iban, c.iban, 22, token);
       if (token.dead) return;
-      v.pill.dataset.state = "checking"; v.result.textContent = "Checking";
+      v.pill.dataset.state = "checking"; v.result.textContent = M.checking;
       vc.classList.add("is-checking");
       await sleep(1300);
       vc.classList.remove("is-checking");
       v.pill.dataset.state = c.state; v.result.textContent = c.label;
       if (c.state === "match") vc.classList.add("is-match");
-      await Promise.all([swapText(v.sub, "Account check completed"), swapText(v.foot, c.foot), swapText(v.footSub, c.footSub)]);
+      await Promise.all([swapText(v.sub, M.subDone), swapText(v.foot, c.foot), swapText(v.footSub, c.footSub)]);
       await sleep(4200);
     }
   };
@@ -613,11 +620,11 @@
         if (!valid) { f.classList.add("err"); ok = false; }
       });
       if (ok) {
-        note.textContent = "Thank you. Our team will be in touch shortly.";
+        note.textContent = note.dataset.ok || "";
         note.classList.add("ok");
         form.reset();
       } else {
-        note.textContent = "Please complete the highlighted fields.";
+        note.textContent = note.dataset.error || "";
         note.classList.remove("ok");
       }
     });
