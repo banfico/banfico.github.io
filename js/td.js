@@ -15,57 +15,46 @@
 
   /* ---------- Hero: one record, synced to every scheme ---------- */
   const rec = $("[data-record]");
-  if (rec) {
+  if (rec && !rec.dataset.ready) {
+    rec.dataset.ready = "1";
     const chips = $$("[data-r-scheme]", rec);
     const foot = $("[data-r-foot]", rec);
     const cert = $("[data-r-cert]", rec);
-    const updates = [
-      ["Certificate renewed", "eIDAS QWAC · valid 365 days"],
-      ["Endpoint updated", "eIDAS QWAC · valid 365 days"],
-      ["Contact details changed", "eIDAS QWAC · valid 365 days"]
-    ];
+    // copy lives in the hidden .rec-src block of the card, so it is edited in the HTML
+    const src = $(".rec-src", rec);
+    const msg = (k) => { const el = src && $(`[data-msg="${k}"]`, src); return el ? el.textContent.trim() : ""; };
+    const fmt = (k, label) => msg(k).replace("{label}", label).replace("{n}", chips.length);
+    const updates = src ? $$("li", src).map((li) => li.textContent.trim()) : [];
     let u = 0, busy = false;
     const cycle = async () => {
-      if (busy) return;
+      if (busy || !updates.length) return;
       busy = true;
-      const [label, certText] = updates[u++ % updates.length];
-      foot.textContent = `${label} · syncing`;
-      if (u === 1) cert.textContent = certText;
+      const label = updates[u++ % updates.length];
+      foot.textContent = fmt("syncing", label);
+      if (u === 1 && msg("cert")) cert.textContent = msg("cert");
       for (const c of chips) {
         c.classList.add("is-sync");
         await new Promise((r) => setTimeout(r, 260));
       }
-      foot.textContent = `${label} · synced to ${chips.length} schemes`;
+      foot.textContent = fmt("synced", label);
       await new Promise((r) => setTimeout(r, 1800));
       chips.forEach((c) => c.classList.remove("is-sync"));
-      foot.textContent = `Shared across ${chips.length} schemes`;
+      foot.textContent = fmt("idle", label);
       busy = false;
     };
     setTimeout(() => { if (!noMotion()) cycle(); }, 1600);
     whileVisible(rec, cycle, 5200);
   }
 
-  /* ---------- Roles: before and after ---------- */
-  const roles = [
-    { title: "For banks and ASPSPs", tone: "banks",
-      before: "Every third-party provider request means manually checking certificates against EU Trust Lists and authorisation against dozens of national registers, or building the infrastructure to do it automatically.",
-      after: "TPP authorisation and certificate validity confirmed in one real-time call, with no infrastructure to run." },
-    { title: "For PSPs and EMIs", tone: "corp",
-      before: "PSPs and EMIs carry the same compliance obligations as large banks, with a fraction of their technical team, capacity and budget.",
-      after: "The same compliance obligations as large banks, met through a fully managed service at a fair price." },
-    { title: "For central banks", tone: "cb",
-      before: "Every new national scheme adds another directory, another onboarding process and another set of records to oversee.",
-      after: "One authoritative view of every participant, with new national schemes launched on a foundation that already works." },
-    { title: "For scheme operators", tone: "scheme",
-      before: "Launching a new scheme means repeating onboarding, technical setup and support processes for participants you already know.",
-      after: "Faster, cheaper launches by reusing verified participants, credentials and workflows." },
-    { title: "For regulators", tone: "reg",
-      before: "Regulatory decisions take time to reach every scheme, leaving gaps where a suspended entity can still operate.",
-      after: "Suspensions and withdrawals take effect across every scheme at once, with a consistent audit trail." }
-  ];
+  /* ---------- Roles: before and after ----------
+     Each role button carries its own copy in a hidden .pl-src block
+     (data-src-title / -before / -after), so the texts are edited in the HTML. */
   const rw = $("[data-roles]");
-  if (rw) {
+  if (rw && !rw.dataset.ready) {
+    rw.dataset.ready = "1";
     const items = $$("[data-role]", rw);
+    const text = (b, k) => ($(`[data-src-${k}]`, b) || {}).textContent || "";
+    const roles = items.map((b) => ({ tone: b.dataset.tone, title: text(b, "title"), before: text(b, "before"), after: text(b, "after") }));
     const body = $("[data-role-body]", rw), head = $("[data-pl-head]", rw);
     const bgs = $$(".pl-bg", rw);
     const fill = (r) => {
@@ -91,7 +80,8 @@
     fill(roles[0]);
     items.forEach((b, i) => {
       b.addEventListener("click", () => show(i));
-      if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.addEventListener("mouseenter", () => show(i));
+      // on phones the list is a dropdown (main.js, .pl-drop): hovering must not switch roles there
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) b.addEventListener("mouseenter", () => { if (!matchMedia("(max-width:767px)").matches) show(i); });
       b.addEventListener("keydown", (e) => {
         const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
         if (step) { e.preventDefault(); show((i + step + items.length) % items.length, true); }
@@ -102,7 +92,7 @@
   /* ---------- Why Banfico: square matrix, three rows (same motion as home) ---------- */
   const mx = $("[data-td-matrix]");
   if (mx) {
-    const COLS = matchMedia("(max-width:760px)").matches ? 24 : 40, ROWS = 3, N = COLS * ROWS;
+    const COLS = matchMedia("(max-width:767px)").matches ? 24 : 40, ROWS = 3, N = COLS * ROWS;
     const frag = document.createDocumentFragment();
     for (let i = 0; i < N; i++) {
       const d = document.createElement("i");

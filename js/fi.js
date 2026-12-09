@@ -24,13 +24,9 @@
   const rep = $("[data-fi-report]");
   if (rep) {
     const foot = $("[data-fi-foot]", rep);
-    const lines = [
-      "Participant reports confirmed fraud",
-      "The hub shares it with every participant",
-      "Account-holding institution sets the outcome",
-      "Others add sightings and stay alerted"
-    ];
-    cycle(rep, $$("[data-fi-step]", rep), 2200, (i) => { foot.textContent = lines[i]; });
+    // each step carries its caption in data-caption, edited in the HTML
+    const steps = $$("[data-fi-step]", rep);
+    cycle(rep, steps, 2200, (i) => { if (steps[i].dataset.caption) foot.textContent = steps[i].dataset.caption; });
   }
 })();
 

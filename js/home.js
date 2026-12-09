@@ -25,9 +25,10 @@
       };
       pctRaf = requestAnimationFrame(tick);
     };
+    // the markup holds the "checking" text; data-done holds the result text
     const steps = [
-      { s: "0", r: "Checking", m: "In progress", t: 3700 },
-      { s: "1", r: "Match", m: "Match", t: 3400 },
+      { s: "0", r: res.textContent.trim(), m: msg.textContent.trim(), t: 3700 },
+      { s: "1", r: res.dataset.done || "", m: msg.dataset.done || "", t: 3400 },
     ];
     let token = { dead: true };
     const run = async () => {
@@ -125,9 +126,11 @@
       if (instant) apply();
       else { head.classList.add("swap"); setTimeout(() => { apply(); head.classList.remove("swap"); }, 220); }
     };
+    /* on phones the list is a dropdown (main.js, .pl-drop): hovering must not switch products there */
+    const phone = matchMedia("(max-width:767px)");
     $$(".pl-item", plat).forEach((item) => {
       item.addEventListener("click", () => activate(item));
-      item.addEventListener("mouseenter", () => activate(item));
+      item.addEventListener("mouseenter", () => { if (!phone.matches) activate(item); });
     });
     // switching tabs shows another list: start from its first product
     const tones = $$(".pl-bg", stage);
@@ -263,7 +266,7 @@
     const sync = () => {
       const o = native.selectedOptions[0];
       const has = o && o.value;
-      label.textContent = has ? o.textContent : "Choose a country";
+      label.textContent = has ? o.textContent : (native.options[0] ? native.options[0].textContent : "");
       flagBox.innerHTML = has ? `<img src="assets/flags/${o.dataset.flag}.svg" alt="">` : "";
       items.forEach((li) => li.setAttribute("aria-selected", String(!!has && li.dataset.value === o.value)));
     };
