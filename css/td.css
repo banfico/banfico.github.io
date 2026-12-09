@@ -144,7 +144,7 @@
 /* ---------- Features ---------- */
 .td-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
 .td-feat{display:flex;flex-direction:column;padding:var(--space-8);border-radius:var(--radius-36);min-height:300px;transition:transform .6s var(--ease-out),box-shadow .5s}
-.td-feat:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+
 .td-feat .ic-tile,.td-repeat .uc-card .ic-tile{color:var(--ic);background:var(--color-surface)}
 .td-feat.spot:hover .ic-tile,.td-repeat .uc-card.spot:hover .ic-tile{color:var(--color-white);background:var(--color-primary)}
 .td-feat:nth-child(1),.td-repeat>:nth-child(1){--ic:var(--color-icon);--g:var(--g-blue)}

@@ -213,7 +213,7 @@
 .ws-impacts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-4)}
 .ws-impact{grid-column:span 2;display:flex;flex-direction:column;min-height:280px;padding:var(--space-8);border-radius:var(--radius-lg);background:var(--color-white);transition:transform .6s var(--ease-out),box-shadow .5s}
 .ws-impact:nth-child(n+4){grid-column:span 3;min-height:240px}
-.ws-impact:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+
 .ws-impact-top{display:flex;justify-content:space-between;align-items:flex-start}
 .ws-impact-n{font-size:var(--fs-14);color:var(--color-muted-2)}
 .ws-impact .ic-tile{color:var(--ic);background:var(--color-surface);transition:background .4s,color .4s}
@@ -318,7 +318,7 @@
 
 /* one hover lift for every card with an icon */
 .ws-cert-list li,.ws-feat-list li{transition:transform .6s var(--ease-out),box-shadow .5s,background-color .4s}
-.ws-cert-list li:hover,.ws-feat-list li:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.ws-cert-list li:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
 @media (max-width:767px){
   .ws-prow{padding:var(--space-2);gap:var(--space-5)}
   .ws-prow-main{padding:var(--space-6)}

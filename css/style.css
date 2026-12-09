@@ -415,7 +415,7 @@ main{display:block}
 .uc-grid-4{grid-template-columns:repeat(4,1fr)}
 .uc-grid[hidden]{display:none}
 .uc-card{display:flex;flex-direction:column;min-height:300px;padding:var(--space-8);transition:transform .6s var(--ease-out),box-shadow .5s}
-.uc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+
 .uc-card h3{margin-top:auto;margin-bottom:var(--space-3);font-size:var(--fs-24);line-height:1.2;letter-spacing:-.015em}
 .uc-grid.is-entering>*{animation:cardIn .8s var(--ease-out) both;animation-delay:calc(var(--i,0)*60ms)}
 @keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
@@ -424,7 +424,7 @@ main{display:block}
 .bento{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
 .bento-small{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4)}
 .adv-card{display:flex;flex-direction:column;min-height:300px;padding:var(--space-8);transition:transform .6s var(--ease-out),box-shadow .5s}
-.adv-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+
 .adv-card h3{margin-top:auto;margin-bottom:var(--space-3)}
 .card .big-figure,.big-figure{font-size:var(--fs-figure-md);line-height:1;font-weight:500;letter-spacing:-.05em;color:var(--color-line);margin-bottom:var(--space-9);font-variant-numeric:tabular-nums}
 .bento-api,.bento-map{min-height:300px;padding:var(--space-10) var(--space-8);display:grid;align-items:end}
@@ -910,7 +910,7 @@ html.modal-open{overflow:hidden}
 .ext-sec{background:var(--color-white)}
 .ext-card{display:flex;flex-direction:column;padding:var(--space-8);background:var(--color-surface);transition:transform .6s var(--ease-out),box-shadow .5s,background-color .4s}
 .ext-card .ic-tile{background:var(--color-white)}
-.ext-card:hover{transform:translateY(-6px)}
+
 .ext-card-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-12)}
 .ext-card h3{font-size:var(--fs-24);line-height:1.25;letter-spacing:-.015em;margin-bottom:var(--space-5)}
 .ext-list{display:grid;gap:var(--space-3)}
@@ -983,7 +983,7 @@ html.locked body{overflow:hidden}
 
 /* one hover lift for every card with an icon */
 .risk-card,.ext-caps li{transition:transform .6s var(--ease-out),box-shadow .5s,background-color .4s}
-.risk-card:hover,.ext-caps li:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.ext-caps li:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
 
 /* nested corners on phones: an inner surface never rounds more than the one around it, and a tight one follows its curve */
 @media (max-width:767px){
@@ -1019,3 +1019,12 @@ html.locked body{overflow:hidden}
   .block-gray>.container,.block-pale>.container,.block-photo>.container,.td-dark>.container,.hero-card>.container{padding-inline:var(--space-6)}
   .ct-shell{padding:0}
 }
+
+/* ============ Card hovers: one rule per context ============
+   card-gray:  gray surface card on a white background, lifts on hover
+   card-white: white card on a gray block, lifts and casts a shadow
+   Give every new hoverable card one of these instead of its own :hover rule. */
+.card-gray,.card-white{transition:opacity .8s var(--ease-out),transform .6s var(--ease-out),box-shadow .5s,background-color .4s}
+.card-gray:hover{transform:translateY(-6px)}
+.card-white:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+
