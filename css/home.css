@@ -33,6 +33,7 @@
 .hero-visual.reveal>.hx{opacity:1;transition:none}
 .hero-visual.reveal .hx-card{opacity:0;transition:opacity .9s var(--ease-out) calc(var(--d,0s) + var(--k,0) * 120ms)}
 .hero-visual.reveal.in .hx-card{opacity:1}
+
 .hx-scene>.hx-card:nth-child(2){--k:1}.hx-scene>.hx-card:nth-child(3){--k:2}.hx-scene>.hx-card:nth-child(4){--k:3}
 .hx-scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);grid-template-rows:repeat(3,auto);gap:var(--space-4);transform:rotateX(calc(5deg + var(--rx,0deg) * .3)) rotateY(calc(-14deg + var(--ry,0deg) * .3));transform-origin:60% 50%;transition:transform .6s var(--ease-out)}
 .hx-card{position:relative;color:var(--color-white);border-radius:var(--radius-24);background:var(--on-dark-8);border:1px solid var(--on-dark-20);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 30px 60px -24px rgba(0,0,0,.6),inset 0 1px 0 var(--on-dark-20)}
@@ -543,3 +544,96 @@
   .hm-platform .fx-out{left:50%;top:90.7%}
 }
 @media (max-width:360px){ .hm-platform .fx-src{padding:var(--space-2)} }
+
+/* ============ Hero: rotating focus area ============ */
+.hm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+/* Both lines stay single: the title scales down to fit the longest phrase (~11.5em) in the copy column */
+.hm-hero .hero-copy{container-type:inline-size}
+.hm-hero .hm-title{font-size:min(var(--fs-h1),8.6cqi);line-height:1.08}
+.hm-hero .hm-title .line>span{white-space:nowrap}
+.hm-hero .hero-title .line>.hm-rot{display:inline-grid;vertical-align:top}
+.hm-rot-i{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(.4em);transition:opacity .5s var(--ease-out) .3s,transform .8s var(--ease-out) .3s}
+.hm-rot-i.is-on{opacity:1;transform:none}
+.hm-rot-i.is-out{opacity:0;transform:translateY(-.4em);transition-duration:.3s,.4s;transition-delay:0s,0s}
+.hm-hero .hero-title .hm-rot .hm-shine{animation:shine 7s var(--ease-in-out) 1.4s infinite}
+.hm-hero .hero-lede{max-width:520px}
+
+/* ============ Products: five cards, 3 + 2 ============ */
+.fnd-grid-5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fnd-grid-5 .fnd-card{grid-column:span 2;min-height:300px}
+.fnd-grid-5 .fnd-card:nth-child(n+4){grid-column:span 3}
+.fnd-grid-5 .fnd-card h3{padding-top:var(--space-10)}
+
+/* ============ Why financial institutions choose us ============ */
+.why-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-16);align-items:start;margin-bottom:var(--space-16)}
+.why-head .h2{max-width:560px}
+.why-lede{margin:var(--space-2) 0 0;max-width:520px;font-size:var(--fs-18);line-height:1.6;color:var(--color-muted)}
+.why-pills{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-6) 0 0;padding:0;list-style:none}
+.why-pill{height:36px;padding:0 var(--space-4);font-size:var(--fs-14);font-weight:400;color:var(--color-ink);background:var(--color-surface)}
+.why-ctas{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-10)}
+.hm-why .btn-white{background:var(--color-surface)}
+.hm-why .btn-white:hover{background:var(--color-surface-hover)}
+.why-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+.why-card{display:flex;flex-direction:column;padding:var(--space-8);background:var(--color-surface);transition:opacity .8s var(--ease-out),transform .6s var(--ease-out)}
+.why-card .ic-tile{background:var(--color-primary);color:var(--color-white)}
+.why-card h3{margin:var(--space-6) 0 var(--space-3);font-size:var(--fs-20);font-weight:500}
+.why-card p{font-size:var(--fs-16)}
+.why-card p{margin:0}
+
+/* ============ Security, compliance and trust ============ */
+.hm-sec{padding:var(--space-6) 0 var(--space-22)}
+.sec-panel{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:var(--space-12);padding:var(--space-14) var(--space-14);border-radius:var(--radius-xl);color:var(--color-white);background:var(--g-blue)}
+.sec-panel::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(560px 340px at 100% 0%,rgba(92,182,236,.24),transparent 65%),radial-gradient(420px 260px at 0% 100%,rgba(46,184,149,.16),transparent 70%)}
+.sec-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-10)}
+.sec-certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin:0;padding:0;list-style:none}
+.sec-cert{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-8);min-height:200px;padding:var(--space-8);border-radius:var(--radius-lg);background:var(--on-dark-8);box-shadow:inset 0 0 0 1px var(--on-dark-14)}
+.sec-logo{display:flex;align-items:center;height:56px}
+.sec-logo img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:left center}
+.sec-txt b{display:block;font-size:var(--fs-20);line-height:1.3;font-weight:500;color:var(--color-white)}
+.sec-txt small{display:block;margin-top:var(--space-1);font-size:var(--fs-14);color:var(--on-dark-70)}
+
+/* ============ Testimonials: case study slide ============ */
+.q-kicker{display:block;margin-bottom:var(--space-4);font-size:var(--fs-14);color:var(--on-dark-70)}
+.q-case blockquote{font-weight:400}
+
+/* ============ Final CTA ============ */
+.ct-ctas{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-3)}
+
+@media (max-width:1200px){
+  .fnd-grid-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fnd-grid-5 .fnd-card,.fnd-grid-5 .fnd-card:nth-child(n+4){grid-column:auto}
+  .fnd-grid-5 .fnd-card:last-child{grid-column:1/-1}
+}
+@media (max-width:1024px){
+  .why-head{grid-template-columns:minmax(0,1fr);gap:var(--space-6);margin-bottom:var(--space-12)}
+  .why-main,.why-side{display:contents}
+  .why-head .h2{order:1}.why-lede{order:2;margin:0}.why-pills{order:3;margin:0}.why-ctas{order:4;margin:var(--space-2) 0 0}
+  .why-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec-panel{grid-template-columns:minmax(0,1fr);padding:var(--space-10)}
+}
+@media (max-width:767px){
+  .fnd-grid-5{grid-template-columns:minmax(0,1fr)}
+  .fnd-grid-5 .fnd-card:last-child{grid-column:auto}
+  .fnd-grid-5 .fnd-card h3{padding-top:var(--space-8)}
+  .why-lede{font-size:var(--fs-16)}
+  .why-cards{grid-template-columns:minmax(0,1fr)}
+  .why-card{padding:var(--space-6)}
+  .why-card h3{margin-top:var(--space-6)}
+  .sec-panel{padding:var(--space-8) var(--space-6);gap:var(--space-8)}
+  .sec-certs{grid-template-columns:minmax(0,1fr)}
+  .sec-cert{min-height:0;gap:var(--space-6);padding:var(--space-6)}
+  .hm-sec{padding-bottom:var(--space-6)}
+  /* Mobile: headings and section CTAs take the full width */
+  .sec-copy{align-items:stretch}
+  .why-ctas,.ct-ctas{flex-direction:column;align-items:stretch;width:100%}
+  .why-ctas .btn,.sec-copy .btn,.ct-ctas .btn,.q-case .btn,.sc-foot .btn{width:100%;justify-content:center}
+  .sc-foot{align-items:stretch}
+}
+
+
+/* Numbers: lead card on the green brand gradient */
+.nb-main{background:var(--g-green)}
+.nb-main::before{background:radial-gradient(560px 340px at 100% 0%,rgba(255,255,255,.14),transparent 65%),radial-gradient(420px 260px at 0% 100%,rgba(4,77,114,.28),transparent 70%)}
+
+/* White buttons on dark surfaces get the same glass ring as the hero CTA */
+.sec-copy .btn-white,.ct-ctas .btn-white,.q-case .btn-white{box-shadow:0 0 0 4px var(--on-dark-20)}

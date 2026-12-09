@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 96" role="img" aria-label="BSI ISO/IEC 27001 Information Security Management">
+  <g fill="none" stroke="#fff" stroke-width="3.2">
+    <circle cx="48.6" cy="48" r="44.7"/>
+    <path d="M48.6 2.4H158a45.6 45.6 0 0 1 0 91.2H48.6"/>
+  </g>
+  <g fill="#fff">
+    <path d="M24.1 42.6A13 13 0 0 1 48.6 35.4A13 13 0 0 1 73.1 42.6Z"/>
+    <path d="M25.2 46H72L48.6 86.5Z"/>
+  </g>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif">
+    <text x="37" y="25.8" font-size="19" textLength="26.7" lengthAdjust="spacingAndGlyphs" letter-spacing="-.5">bsi.</text>
+    <text x="100.8" y="24.2" font-size="14.4" textLength="48" lengthAdjust="spacingAndGlyphs">ISO/IEC</text>
+    <text x="100.8" y="40.8" font-size="14.4" textLength="41" lengthAdjust="spacingAndGlyphs">27001</text>
+    <text x="100.8" y="55" font-size="9.8" textLength="97.9" lengthAdjust="spacingAndGlyphs">Information Security</text>
+    <text x="100.8" y="68.3" font-size="9.8" textLength="61.7" lengthAdjust="spacingAndGlyphs">Management</text>
+  </g>
+</svg>

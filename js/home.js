@@ -8,6 +8,21 @@
   const noMotion = () => reduce.matches || document.documentElement.classList.contains("no-motion");
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  /* ---------- Hero: rotating focus area ---------- */
+  const rot = $("[data-rot]");
+  if (rot) {
+    const items = $$(".hm-rot-i", rot);
+    let k = 0;
+    setInterval(() => {
+      if (noMotion() || document.hidden) return;
+      const cur = items[k];
+      k = (k + 1) % items.length;
+      cur.classList.replace("is-on", "is-out");
+      setTimeout(() => cur.classList.toggle("is-out", false), 800);
+      items[k].classList.add("is-on");
+    }, 2800);
+  }
+
   /* ---------- Hero: payment check loop ---------- */
   const hx = $("[data-hx]");
   if (hx) {

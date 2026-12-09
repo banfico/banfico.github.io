@@ -157,7 +157,7 @@
 /* mobile */
 @media (max-width:767px){
   :root{
-    --pad:20px; --inset:8px;
+    --pad:20px; --inset:20px;
     --radius-xl:28px; --radius-lg:24px;
     --fs-h3:28px; --fs-h4:28px; --fs-h5:24px;
     --fs-lede-lg:20px; --fs-lede:16px;

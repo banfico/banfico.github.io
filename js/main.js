@@ -703,6 +703,21 @@
     if (document.fonts) document.fonts.ready.then(fit);
   }
 
+  /* ---------- Leaving the page: drop open menus and their dark scrim at once,
+     so the snapshot the next page crossfades from has no dimming in it ---------- */
+  const leave = () => {
+    html.classList.add("leaving");
+    closeMenu(true);
+    if (burger.getAttribute("aria-expanded") === "true") setMobile(false);
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+    if (a.origin === location.origin && a.pathname !== location.pathname) leave();
+  });
+  addEventListener("pageswap", leave);
+  addEventListener("pageshow", (e) => { if (e.persisted) html.classList.remove("leaving"); });
+
   /* ---------- Boot done: let transitions run from here on ---------- */
   const unboot = () => document.documentElement.classList.remove("boot");
   requestAnimationFrame(() => requestAnimationFrame(unboot));
