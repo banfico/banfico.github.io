@@ -612,8 +612,8 @@
       e.preventDefault();
       let ok = true;
       $$(".field, .cf-check", form).forEach((f) => {
-        const inp = $("input, textarea", f);
-        if (!inp.required) return;
+        const inp = $("input, textarea, select", f);
+        if (!inp || !inp.required) return;
         const v = inp.type === "checkbox" ? inp.checked : inp.value.trim();
         const valid = v && (inp.type !== "email" || /\S+@\S+\.\S+/.test(inp.value));
         f.classList.remove("err"); void f.offsetWidth;
@@ -629,6 +629,57 @@
       }
     });
   };
+  /* ---------- Multi-select dropdown with tags (page form and its modal copy) ---------- */
+  const msSync = (ms) => {
+    const val = $(".cf-ms-val", ms);
+    const picked = $$(".cf-ms-pop input:checked", ms).map((i) => i.value);
+    val.textContent = picked.length ? picked.length + (picked.length === 1 ? " area selected" : " areas selected") : val.dataset.ph;
+    val.classList.toggle("is-ph", !picked.length);
+    const tags = $(".cf-ms-tags", ms);
+    tags.textContent = "";
+    picked.forEach((v) => {
+      const li = document.createElement("li");
+      li.className = "cf-ms-tag";
+      const t = document.createElement("span");
+      t.textContent = v;
+      const x = document.createElement("button");
+      x.type = "button";
+      x.dataset.value = v;
+      x.setAttribute("aria-label", "Remove " + v);
+      x.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9"/></svg>';
+      li.append(t, x);
+      tags.appendChild(li);
+    });
+  };
+  const msOpen = (ms, on) => {
+    $(".cf-ms-pop", ms).hidden = !on;
+    $(".cf-ms-btn", ms).setAttribute("aria-expanded", String(on));
+  };
+  $$("[data-multi]").forEach(msSync);
+  document.addEventListener("click", (e) => {
+    const rm = e.target.closest(".cf-ms-tag button");
+    if (rm) {
+      const ms = rm.closest("[data-multi]");
+      const inp = $$(".cf-ms-pop input", ms).find((i) => i.value === rm.dataset.value);
+      if (inp) inp.checked = false;
+      msSync(ms);
+      ($(".cf-ms-tag button", ms) || $(".cf-ms-btn", ms)).focus();
+      return;
+    }
+    const btn = e.target.closest(".cf-ms-btn");
+    $$("[data-multi]").forEach((ms) => {
+      if (btn && ms.contains(btn)) msOpen(ms, $(".cf-ms-pop", ms).hidden);
+      else if (!ms.contains(e.target)) msOpen(ms, false);
+    });
+  });
+  document.addEventListener("change", (e) => { const ms = e.target.closest("[data-multi]"); if (ms) msSync(ms); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !e.target.closest) return;
+    const ms = e.target.closest("[data-multi]");
+    if (ms && !$(".cf-ms-pop", ms).hidden) { e.preventDefault(); e.stopPropagation(); msOpen(ms, false); $(".cf-ms-btn", ms).focus(); }
+  }, true);
+  document.addEventListener("reset", (e) => setTimeout(() => $$("[data-multi]", e.target).forEach(msSync)), true);
+
   const pageForm = $("[data-form]");
   if (pageForm) wireForm(pageForm);
 
@@ -640,6 +691,7 @@
     const form = pageForm.cloneNode(true);
     $$("[id]", form).forEach((el) => { el.id = "m-" + el.id; });
     $$("label[for]", form).forEach((el) => { el.htmlFor = "m-" + el.htmlFor; });
+    $$("[aria-controls], [aria-labelledby]", form).forEach((el) => ["aria-controls", "aria-labelledby"].forEach((k) => { if (el.hasAttribute(k)) el.setAttribute(k, "m-" + el.getAttribute(k)); }));
     $(".cform-title", form).id = "m-title";
     dlg.innerHTML = '<button class="cmodal-x" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>';
     dlg.appendChild(form);

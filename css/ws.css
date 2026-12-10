@@ -607,3 +607,11 @@
 
 /* note that spans the full container width */
 .ws-note.is-wide{margin-top:var(--space-6);max-width:none}
+/* phones: each link is a full-width row, caption on one line */
+@media (max-width:767px){
+  .ws-prow5 a{padding:var(--space-2);padding-right:var(--space-4);border-radius:var(--radius-20);background:var(--color-surface)}
+  .ws-prow5-ic{background:var(--color-white)}
+  .ws-prow5 b{white-space:normal}
+  .ws-prow5 b br{display:none}
+  .ws-prow5 a:hover .ws-prow5-ic{transform:none}
+}
