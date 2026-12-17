@@ -364,6 +364,7 @@
 .aud-card.a1{background:var(--g-green)}
 .aud-card.a2{background:var(--g-blue)}
 .aud-card.a3{background:var(--g-blue)}
+.aud-card.a4{background:var(--g-green)}
 .aud-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .aud-bg::before{content:"";position:absolute;right:-30%;bottom:-40%;width:130%;aspect-ratio:1;border-radius:var(--radius-round);background:repeating-radial-gradient(circle,var(--on-dark-8) 0 1px,transparent 1px 34px);transform:scale(.85);opacity:.6;transition:transform 1.2s var(--ease-out),opacity .8s}
 .aud-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 100% 100%,rgba(46,184,149,.35),transparent 70%);opacity:0;transition:opacity .8s}
@@ -642,3 +643,37 @@
 
 /* White buttons on dark surfaces get the same glass ring as the hero CTA */
 .sec-copy .btn-white,.ct-ctas .btn-white,.q-case .btn-white{box-shadow:0 0 0 4px var(--on-dark-20)}
+
+/* Audiences: 2x2 grid, every card shows its text and link; hover adds the rings */
+@media (min-width:768px){
+  .aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);height:auto}
+  .aud-card,.aud-card.is-open{flex:none;min-height:320px;padding:var(--space-8)}
+  .aud-card .aud-more{grid-template-rows:1fr}
+  .aud-card .aud-text,.aud-card .aud-cta{opacity:1;transform:none}
+  .aud-card .aud-text{max-width:420px;min-height:calc(2lh + var(--space-4))}
+  .aud-card:hover .aud-bg::before,.aud-card:focus-visible .aud-bg::before{transform:scale(1) rotate(8deg);opacity:1}
+  .aud-card:hover .aud-bg::after,.aud-card:focus-visible .aud-bg::after{opacity:1}
+  .aud-card:hover .aud-ic,.aud-card:focus-visible .aud-ic{background:var(--color-white);color:var(--color-primary)}
+}
+
+/* Home insights: headline covers with the article title instead of photos */
+.ins-headline{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-6);padding:var(--space-7);color:var(--color-white);isolation:isolate}
+.ins-headline.g1{background:var(--g-blue)}
+.ins-headline.g2{background:var(--g-green)}
+.ins-headline.g3{background:var(--g-blue)}
+.ins-headline::before{content:"";position:absolute;right:-35%;bottom:-55%;z-index:-1;width:110%;aspect-ratio:1;border-radius:var(--radius-round);background:repeating-radial-gradient(circle,var(--on-dark-8) 0 1px,transparent 1px 34px);transition:transform 1.2s var(--ease-out)}
+.ins-card:hover .ins-headline::before{transform:scale(1.06) rotate(6deg)}
+.ins-headline .ins-mark{position:static;inset:auto;width:28px;height:auto;object-fit:contain;opacity:.9;transform:none!important}
+.ins-headline h3{margin:0;font-size:var(--fs-24);line-height:1.25;font-weight:500;letter-spacing:-.015em;color:var(--color-white);text-wrap:balance}
+#insights .ins-body{gap:var(--space-3);padding-top:var(--space-5)}
+@media (max-width:1024px){ .ins-headline{aspect-ratio:auto;min-height:220px} .ins-headline h3{font-size:var(--fs-22)} }
+#insights .ins-head-l{display:grid;gap:var(--space-6);justify-items:start}
+#insights .ins-lede{max-width:470px;margin:0}
+
+/* ---------- Hero: simplified, static two-card scene ---------- */
+.hx-simple{width:min(100%,520px)}
+.hx-simple .hx-scene{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+.hx-simple .hx-pay{grid-column:1;grid-row:1;padding:var(--space-6)}
+.hx-simple .hx-dir{grid-column:1;grid-row:2}
+.hx-simple .hx-prog-row{margin-top:var(--space-5)}
+.hx-simple .hx-ok,.hx-simple .hx-shield{animation:none}

@@ -166,15 +166,6 @@
   });
 
   /* ---------- Audiences: expanding panels ---------- */
-  const aud = $("[data-aud]");
-  if (aud) {
-    const cards = $$(".aud-card", aud);
-    const open = (card) => cards.forEach((c) => c.classList.toggle("is-open", c === card));
-    cards.forEach((c) => {
-      c.addEventListener("mouseenter", () => open(c));
-      c.addEventListener("focus", () => open(c));
-    });
-  }
 
   /* ---------- Coverage: vector map with coverage countries ---------- */
   const vm = $("[data-vmap]");

@@ -61,6 +61,24 @@
   }), { threshold: 0.05 });
   loops.forEach((l) => vio.observe(l.vids[0]));
 
+  /* ---------- No lone word on the last line of titles and subtitles ---------- */
+  $$("h1, h2, h3, h4, [class*='lede'], .hero-title .line").forEach((el) => {
+    if (el.closest("template") || el.classList.contains("split")) return;
+    const texts = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n; while ((n = tw.nextNode())) if (n.textContent.trim()) texts.push(n);
+    const last = texts[texts.length - 1];
+    if (!last || el.textContent.trim().split(/\s+/).length < 3) return;
+    const t = last.textContent.replace(/\s+$/, "");
+    const at = t.search(/[ \t\n]+\S+$/);
+    if (at >= 0) last.textContent = t.slice(0, at) + " " + t.slice(at).trim() + last.textContent.slice(t.length);
+    else if (texts.length > 1 && !/\s/.test(t.trim())) {
+      const prev = texts[texts.length - 2];
+      prev.textContent = prev.textContent.replace(/[ \t\n]+$/, " ");
+    }
+  });
+
+
   /* ---------- Split headings into words ---------- */
   $$(".split").forEach((el) => {
     let i = 0;
@@ -68,9 +86,9 @@
       [...node.childNodes].forEach((child) => {
         if (child.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
+          child.textContent.split(/([ \t\n\r\u00a0]+)/).forEach((part) => {
             if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            if (/^[ \t\n\r\u00a0]+$/.test(part)) { frag.appendChild(document.createTextNode(part.includes("\u00a0") ? "\u00a0" : " ")); return; }
             const w = document.createElement("span");
             w.className = "w";
             const inner = document.createElement("span");
@@ -86,6 +104,22 @@
       });
     };
     wrap(el);
+    /* keep the last two words together on one line */
+    const ws = el.querySelectorAll(".w");
+    if (ws.length >= 3) {
+      const a = ws[ws.length - 2], b = ws[ws.length - 1], p = a.parentNode;
+      const nw = document.createElement("span");
+      nw.className = "nw";
+      const dropSpaceAfter = (node) => { const s = node.nextSibling; if (s && s.nodeType === 3 && !s.textContent.trim()) s.remove(); };
+      if (p === b.parentNode) {
+        dropSpaceAfter(a); a.before(nw); nw.append(a, " ", b);
+      } else if (p.parentNode === b.parentNode && p.lastElementChild === a) {
+        dropSpaceAfter(p); dropSpaceAfter(a);
+        const prev = a.previousSibling; if (prev && prev.nodeType === 3 && !prev.textContent.trim()) prev.remove();
+        const shell = p.cloneNode(false); shell.append(a);
+        p.after(document.createTextNode(" "), nw); nw.append(shell, " ", b);
+      }
+    }
     el.classList.add("is-split");
   });
 
@@ -96,6 +130,43 @@
   $$(".uc-grid").forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
   $$(".cov-copy").forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
   $$(".feat").forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
+
+  /* ---------- Bottom-anchored cards: titles start on one line across each row ---------- */
+  const botCards = $$(".step, .adv-card, .ws-impact, .tw-pt").filter((c) => c.querySelector(":scope > h3"));
+  const alignBottomCards = () => {
+    botCards.forEach((c) => { c.style.paddingBottom = ""; });
+    if (window.innerWidth < 768) return;
+    const rows = new Map();
+    botCards.forEach((c) => {
+      const p = c.parentElement, top = Math.round(c.getBoundingClientRect().top + window.scrollY);
+      const key = [...rows.keys()].find((k) => k.p === p && Math.abs(k.top - top) < 8) || { p, top };
+      rows.set(key, [...(rows.get(key) || []), c]);
+    });
+    rows.forEach((row) => {
+      if (row.length < 2) return;
+      const tail = (c) => { const h = c.querySelector(":scope > h3"), last = c.lastElementChild; return last.getBoundingClientRect().bottom - h.getBoundingClientRect().top; };
+      const max = Math.max(...row.map(tail));
+      row.forEach((c) => { const d = max - tail(c); if (d > 0.5) c.style.paddingBottom = `calc(${getComputedStyle(c).paddingBottom} + ${d}px)`; });
+    });
+  };
+  if (botCards.length) {
+    alignBottomCards();
+    document.fonts && document.fonts.ready.then(alignBottomCards);
+    let bT; window.addEventListener("resize", () => { clearTimeout(bT); bT = setTimeout(alignBottomCards, 120); });
+  }
+
+  /* ---------- Read more / Show less ---------- */
+  $$(".ws-pr-more").forEach((b) => {
+    const box = document.getElementById(b.getAttribute("aria-controls"));
+    if (!box) return;
+    const more = b.textContent, less = b.dataset.moreLabel || "Show less";
+    b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      b.setAttribute("aria-expanded", String(open));
+      box.hidden = !open;
+      b.textContent = open ? less : more;
+    });
+  });
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {
@@ -558,6 +629,10 @@
   const qCards = $$(".q-card", qs);
   const qCur = $("[data-q-cur]", qs), qTotal = $("[data-q-total]", qs), qBar = $("[data-q-bar]", qs);
   qTotal.textContent = String(qCards.length).padStart(2, "0");
+  if (qCards.length < 2) {
+    qs.classList.add("is-single");
+    qCards.forEach((c) => { c.classList.add("is-active"); const bq = $("blockquote", c); bq.innerHTML = bq.textContent.split(" ").map((w, i) => `<span class="qw" style="--i:${i}">${w}</span>`).join(" "); });
+  } else {
   qCards.forEach((c) => {
     const bq = $("blockquote", c);
     bq.innerHTML = bq.textContent.split(" ").map((w, i) => `<span class="qw" style="--i:${i}">${w}</span>`).join(" ");
@@ -603,6 +678,7 @@
   qView.addEventListener("pointerup", endDrag);
   qView.addEventListener("pointercancel", endDrag);
   qGo(0);
+  }
   }
 
   /* ---------- Contact form ---------- */
@@ -680,8 +756,10 @@
   }, true);
   document.addEventListener("reset", (e) => setTimeout(() => $$("[data-multi]", e.target).forEach(msSync)), true);
 
-  const pageForm = $("[data-form]");
-  if (pageForm) wireForm(pageForm);
+  $$("[data-form]").forEach(wireForm);
+  /* The dialog uses the contact form: the page's own, or a <template> on pages whose form is something else */
+  const tpl = $("template[data-contact-form]");
+  const pageForm = tpl ? $("form", tpl.content) : $("[data-form]:not([data-newsletter])");
 
   /* ---------- Contact modal: every CTA opens the form in a dialog ---------- */
   if (pageForm && window.HTMLDialogElement) {

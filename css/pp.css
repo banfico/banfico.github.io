@@ -226,7 +226,7 @@
 .ic-tl-now{position:absolute;top:50%;left:var(--now,0%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:var(--radius-round);background:var(--color-green);box-shadow:0 0 0 6px rgba(46,184,149,.2);opacity:0;transition:opacity .4s 1.4s}
 .ic-tl.in .ic-tl-now{opacity:1;animation:livePulse 1.8s ease-out 1.6s infinite}
 .ic-tl-now em{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);padding:var(--space-1) var(--space-2);border-radius:var(--radius-8);font-style:normal;font-size:var(--fs-12);font-weight:500;color:var(--color-white);background:var(--color-ink);white-space:nowrap}
-.ic-tl-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);margin-top:-12px}
+.ic-tl-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6);margin-top:-10px}
 .ic-tl-list li{position:relative;padding-top:var(--space-9)}
 .ic-tl-dot{position:absolute;top:0;left:0;width:16px;height:16px;border-radius:var(--radius-round);background:var(--color-white);border:2px solid #C9D0D6;transition:background-color .4s,border-color .4s}
 .ic-tl-list li.is-past .ic-tl-dot{border-color:var(--color-primary);background:var(--color-primary)}
@@ -241,8 +241,7 @@
 .ic-uc .uc-card .pp-kicker{font-size:var(--fs-14);margin-bottom:var(--space-2)}
 .ic-uc .uc-card h3{font-size:var(--fs-22)}
 @supports (grid-template-rows: subgrid){
-  .ic-uc .uc-card{grid-row:span 4}
-  .ic-uc .uc-card .pp-kicker{align-self:end}
+
 }
 
 /* ---------- Identity Connect: wallets and change ---------- */
@@ -292,7 +291,7 @@
 .ic-int-list .pp-kicker{margin-bottom:var(--space-1)}
 .ic-int-list .ic-tile{background:var(--color-white);color:var(--color-primary)}
 .ic-int-list li:hover .ic-tile{color:var(--color-white);background:var(--color-primary)}
-.ic-int-list li:last-child .ic-int-n{background:linear-gradient(120deg,var(--color-primary),var(--color-green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ic-int-list li:last-child .ic-int-n{color:var(--color-primary)}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1366px){
@@ -362,11 +361,11 @@
 .ob-phases li{background:var(--color-white);box-shadow:0 0 0 1px var(--color-line),0 12px 32px -24px rgba(4,77,114,.35)}
 .ob-phases li:hover{box-shadow:0 0 0 1px var(--color-line),var(--shadow-md)}
 .ob-phases li:not(:last-child)::after{content:"";position:absolute;left:60px;top:100%;width:2px;height:12px;background:linear-gradient(var(--color-primary),var(--color-green))}
-.ob-phases .ic-int-n{background:linear-gradient(120deg,var(--color-primary),var(--color-green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ob-phases .ic-int-n{color:var(--color-primary)}
 .ob-phases .ic-tile{background:var(--color-surface)}
 .ob-phases li:last-child{color:var(--color-white);background:var(--g-blue);box-shadow:0 20px 40px -24px rgba(4,77,114,.7);overflow:hidden;isolation:isolate}
 .ob-phases li:last-child::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.85;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:180px 180px}
-.ob-phases li:last-child .ic-int-n{background:none;color:var(--color-white);-webkit-text-fill-color:var(--color-white)}
+.ob-phases li:last-child .ic-int-n{color:var(--color-white)}
 .ob-phases li:last-child h3{color:var(--color-white)}
 .ob-phases li:last-child .pp-kicker{color:var(--on-dark-70)}
 .ob-phases li:last-child p:not(.pp-kicker){color:var(--on-dark-80)}

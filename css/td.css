@@ -5,7 +5,7 @@
 
 /* ---------- Hero: static mesh, no video ---------- */
 .td-hero .hero-card{background:var(--g-blue-hero)}
-.td-hero .hero-bg::after{background:linear-gradient(100deg,rgba(3,16,30,.72),rgba(3,16,30,.2) 60%,transparent)}
+
 .td-hero .b1{background:#1A6FB0;opacity:.45}
 .td-hero .b2{background:var(--color-green);opacity:.18}
 .td-hero .b3{background:var(--color-primary-hover);opacity:.4}
@@ -34,11 +34,7 @@
 .td-pillar-kicker{margin-bottom:var(--space-3)}
 
 /* ---------- Problem: repeated work + cost chart ---------- */
-.td-repeat .uc-card{min-height:260px}
 .td-repeat .uc-card h3{font-size:var(--fs-22)}
-@supports (grid-template-rows: subgrid){
-  .td-repeat .uc-card .ic-tile{margin-bottom:var(--space-14)}
-}
 .td-cost{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--space-12);align-items:center;margin-bottom:var(--space-4);padding:var(--space-12)}
 .td-cost h3{font-size:var(--fs-h5);line-height:1.2;letter-spacing:-.02em;margin-bottom:var(--space-4)}
 .td-cost-copy>p:not(.td-kicker){font-size:var(--fs-16);line-height:1.6;max-width:460px}
@@ -51,9 +47,9 @@
 .td-legend i{display:inline-block;width:12px;height:12px;border-radius:var(--radius-4);margin-right:var(--space-2);vertical-align:-1px}
 .td-legend .sep,.td-bars .bar.sep{background:#C9D0D6}
 .td-legend .shr,.td-bars .bar.shr{background:var(--color-primary)}
-.td-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);height:240px;margin-top:var(--space-6);padding-bottom:var(--space-1);border-bottom:1px solid #D5DADE}
-.td-group{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--space-3);min-width:0}
-.td-group small{font-size:var(--fs-14);color:var(--color-muted);text-align:center;transform:translateY(34px)}
+.td-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-6);height:240px;margin-top:var(--space-10);border-bottom:1px solid #D5DADE}
+.td-group{position:relative;display:grid;min-width:0}
+.td-group small{position:absolute;left:0;right:0;top:calc(100% + var(--space-4));font-size:var(--fs-14);color:var(--color-muted);text-align:center}
 .td-pair{display:flex;align-items:flex-end;justify-content:center;gap:var(--space-2)}
 .td-bars .bar{display:block;width:min(44px,40%);height:var(--h);border-radius:var(--radius-12) var(--radius-12) var(--radius-4) var(--radius-4);transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.1s var(--ease-out)}
 .td-bars .bar.shr{transition-delay:.15s}
@@ -102,14 +98,12 @@
 .hp-issue{font-size:var(--fs-18);line-height:1.4;color:var(--color-ink)}
 .hp-row:last-child{border-bottom:0}
 .hp-row:last-child::before{display:none}
-.hp-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-12);color:var(--color-primary);background:var(--color-surface);transition:background-color .4s,color .4s,transform .5s var(--ease-out)}
+.hp-arrow{display:grid;place-items:center;width:36px;height:36px;color:var(--color-muted)}
 .hp-arrow svg{width:20px;height:20px}
 .hp-sol h3{font-size:var(--fs-22);line-height:1.25;font-weight:500;letter-spacing:-.015em;color:var(--color-ink)}
 .hp-sol p{margin-top:var(--space-2);font-size:var(--fs-16);line-height:1.6;color:var(--color-muted)}
 .hp-sol .hp-ans{margin-top:0;font-size:var(--fs-18);line-height:1.5;color:var(--color-ink)}
 .hp-row:hover::before{transform:none}
-.hp-row:hover .hp-num{color:var(--color-primary)}
-.hp-row:hover .hp-arrow{color:var(--color-white);background:var(--color-primary);transform:translateX(4px)}
 
 /* ---------- How Banfico delivers (dark block) ---------- */
 .td-dark{color:var(--color-white);background:var(--g-blue);isolation:isolate}
@@ -170,8 +164,8 @@
 .td-features>.td-feat-wide h3{align-self:auto;margin:var(--space-12) 0 var(--space-6)}
 .td-feat-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8)}
 .td-feat-cols h4{margin-bottom:var(--space-3);font-size:var(--fs-16);line-height:1.3;font-weight:500;color:var(--color-ink)}
-.td-feat li{position:relative;padding-left:var(--space-6);font-size:var(--fs-16);line-height:1.5;color:var(--color-muted)}
-.td-feat li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:8px;border-left:1.8px solid var(--color-green);border-bottom:1.8px solid var(--color-green);transform:rotate(-45deg)}
+.td-feat li{position:relative;padding-left:var(--space-8);font-size:var(--fs-16);line-height:1.5;color:var(--color-muted)}
+.td-feat li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:var(--radius-round);background:var(--color-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
 
 /* ---------- Why Banfico: stats + proof ---------- */
 .td-why{padding:var(--space-30) 0 var(--space-24)}
@@ -282,7 +276,6 @@
   .td-chart{padding:var(--space-5) var(--space-4) var(--space-13)}
   .td-bars{height:200px;gap:var(--space-3)}
   .td-group small{font-size:var(--fs-12)}
-  .td-repeat .uc-card{min-height:0}
   .td-pillars,.td-features,.td-proof{grid-template-columns:1fr}
   .td-pillar:last-child,.td-proof-card:last-child{grid-column:auto}
   .td-feat{min-height:0;padding:var(--space-6);border-radius:var(--radius-28)}
@@ -314,6 +307,7 @@
 .tw-row:last-child{position:relative;overflow:hidden;isolation:isolate;color:var(--color-white);background:var(--g-green)}
 .tw-row:last-child .td-pillar-kicker{color:var(--on-dark-70)}
 .tw-row:last-child h3{color:var(--color-white)}
+.tw-row:last-child .tw-row-body>p{color:var(--on-dark-80)}
 .tw-big{display:flex;flex-direction:column;gap:var(--space-1);margin-top:auto;padding-top:var(--space-7)}
 .tw-big b{font-size:var(--fs-figure-sm);line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--color-white)}
 .tw-big span{font-size:var(--fs-16);color:var(--on-dark-80)}
@@ -325,3 +319,199 @@
 @media (max-width:880px){ .tw-rows{grid-template-columns:minmax(0,1fr)} .tw-row,.tw-row:nth-child(2){grid-column:auto} }
 
 @media (max-width:767px){ .td-cost .td-chart{border-radius:var(--radius-16)} }
+
+/* How it works: same illustration height and aligned text across the row */
+@media (min-width:768px){
+  .td-pillar{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  .td-pillar .td-viz{height:100%}
+}
+#delivers .block-lede{max-width:420px}
+
+/* ---------- Cost chart: cumulative build and run cost (lines) ---------- */
+.td-line{margin:0;padding:var(--space-7) var(--space-7) var(--space-6)}
+.td-line figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-5)}
+.td-line figcaption>b{font-size:var(--fs-16);font-weight:500;color:var(--color-ink)}
+.td-key{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.td-key>span{display:inline-flex;align-items:center;gap:var(--space-2);min-height:28px;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);font-size:var(--fs-12);color:var(--color-ink);background:var(--color-white)}
+.td-key i{flex:none;width:8px;height:8px;border-radius:var(--radius-round)}
+.td-key i.sep{background:#D1594F}
+.td-key i.shr{background:var(--color-green)}
+.td-line svg{display:block;width:100%;height:auto;margin-top:var(--space-6);overflow:visible;font-family:inherit}
+.td-line .ax{fill:none;stroke:#C9D0D6;stroke-width:1.5}
+.td-line .gd{fill:none;stroke:#D5DADE;stroke-width:1;stroke-dasharray:3 5}
+.td-line .gap{fill:url(#td-gap)}
+.td-line .ln{fill:none;stroke-width:3.5;stroke-linecap:round}
+.td-line .ln.sep{stroke:#D1594F}
+.td-line .ln.shr{stroke:var(--color-green)}
+.td-line .pt{stroke:var(--color-surface);stroke-width:3}
+.td-line .pt.sep{fill:#D1594F}
+.td-line .pt.shr{fill:var(--color-green)}
+.td-line text{font-size:13px;fill:var(--color-muted)}
+.td-line .ax-y,.td-line .tk{font-weight:500;fill:var(--color-ink)}
+.td-line .gap-t{font-size:14px;font-weight:600;fill:#1D8A6E}
+@media (max-width:767px){ .td-line{padding:var(--space-5) var(--space-4) var(--space-4)} .td-line text{font-size:20px} .td-line .gap-t{font-size:18px} .td-key>span{font-size:var(--fs-14)} }
+
+/* ---------- Roles: plain icon cards, 3 + 2 ---------- */
+.td-roles-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.td-roles-grid>*{grid-column:span 2}
+.td-roles-grid>:nth-child(n+4){grid-column:span 3}
+@media (max-width:1024px){ .td-roles-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .td-roles-grid>*,.td-roles-grid>:nth-child(n+4){grid-column:auto} .td-roles-grid>:last-child{grid-column:1/-1} }
+@media (max-width:767px){ .td-roles-grid{grid-template-columns:1fr} .td-roles-grid>:last-child{grid-column:auto} }
+
+/* Shared foundation card: copy sits low, clear of the logo mark */
+.hp-lead{justify-content:flex-end}
+.hp-lead>div{padding-right:0;padding-top:calc(var(--size-mark-sm) + var(--space-6))}
+@media (max-width:1200px){ .hp-lead>div{padding-top:calc(48px + var(--space-8))} }
+
+/* How Banfico helps: list only, full width */
+.hp.hp-solo{grid-template-columns:minmax(0,1fr)}
+
+/* How it works: icon cards joined by a connector to show one connected platform */
+.td-linked{gap:var(--space-12)}
+.td-linked .td-pillar{position:relative;padding:var(--space-8)}
+.td-linked .td-pillar>*{margin-inline:0}
+.td-pl-ic{background:var(--on-dark-14);color:var(--color-white);border:1px solid var(--on-dark-30);box-shadow:inset 0 1px 0 var(--on-dark-30)}
+.td-linked .td-pillar .td-pillar-kicker{margin-top:var(--space-12)}
+.td-linked .td-pillar:not(:last-child)::after{content:"";position:absolute;top:calc(var(--space-8) + 25px);left:calc(100% + 1px);width:var(--space-12);height:2px;background:var(--on-dark-30)}
+.td-linked .td-pillar:not(:last-child)::before{content:"";position:absolute;z-index:1;top:calc(var(--space-8) + 21px);left:calc(100% + 1px + var(--space-12) / 2 - 5px);width:10px;height:10px;border-radius:var(--radius-round);background:var(--color-green);box-shadow:0 0 0 4px rgba(46,184,149,.25)}
+@media (max-width:1024px){
+  .td-linked{grid-template-columns:minmax(0,1fr);gap:var(--space-10)}
+  .td-linked .td-pillar:last-child{grid-column:auto}
+  .td-linked .td-pillar:not(:last-child)::after{top:calc(100% + 1px);left:calc(var(--space-8) + 25px);width:2px;height:var(--space-10)}
+  .td-linked .td-pillar:not(:last-child)::before{top:calc(100% + 1px + var(--space-10) / 2 - 5px);left:calc(var(--space-8) + 21px)}
+}
+@media (max-width:767px){
+  .td-linked .td-pillar{padding:var(--space-6)}
+  .td-linked .td-pillar .td-pillar-kicker{margin-top:var(--space-8)}
+  .td-linked .td-pillar:not(:last-child)::after{left:calc(var(--space-6) + 25px)}
+  .td-linked .td-pillar:not(:last-child)::before{left:calc(var(--space-6) + 21px)}
+}
+
+/* ---------- Features: flat table, every feature on the same level ---------- */
+.td-ftable{padding:var(--space-4);border-radius:var(--radius-36);background:var(--color-white)}
+.td-ftable table{width:100%;border-collapse:separate;border-spacing:0 var(--space-1);text-align:left}
+.td-ftable thead th{padding:var(--space-3) var(--space-6) var(--space-2);font-size:var(--fs-14);font-weight:400;color:var(--color-muted)}
+.td-ftable tbody th,.td-ftable td{padding:var(--space-6);vertical-align:top}
+.td-ftable tbody tr:nth-child(odd)>*{background:var(--color-surface)}
+.td-ftable tbody tr>:first-child{border-radius:var(--radius-20) 0 0 var(--radius-20)}
+.td-ftable tbody tr>:last-child{border-radius:0 var(--radius-20) var(--radius-20) 0}
+.td-ftable tbody th{width:36%;font-size:var(--fs-20);line-height:1.3;font-weight:400;color:var(--color-ink)}
+.td-ftable tbody th .ic-tile{display:inline-grid;vertical-align:middle;margin:-4px var(--space-4) 0 0;background:var(--color-white)}
+.td-ftable tbody tr:nth-child(even) th .ic-tile{background:var(--color-surface)}
+.td-ftable ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-8);margin:0;padding:0;list-style:none}
+.td-ftable li{position:relative;padding-left:var(--space-8);font-size:var(--fs-16);line-height:1.5;color:var(--color-muted)}
+.td-ftable li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:var(--radius-round);background:var(--color-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+@media (max-width:1024px){ .td-ftable ul{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:767px){
+  .td-ftable{padding:var(--space-2);border-radius:var(--radius-28)}
+  .td-ftable thead{display:none}
+  .td-ftable table,.td-ftable tbody,.td-ftable tr,.td-ftable tbody th,.td-ftable td{display:block;width:auto}
+  .td-ftable tbody tr{border-radius:var(--radius-20);overflow:hidden}
+  .td-ftable tbody tr+tr{margin-top:var(--space-1)}
+  .td-ftable tbody tr:nth-child(odd){background:var(--color-surface)}
+  .td-ftable tbody tr>*{border-radius:0!important;background:none!important}
+  .td-ftable tbody th{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-5) var(--space-5) var(--space-4);font-size:var(--fs-18)}
+  .td-ftable tbody th .ic-tile{margin:0}
+  .td-ftable td{padding:0 var(--space-5) var(--space-5)}
+}
+
+/* Start with one scheme: same white-container table as Features */
+.hp-box{padding:var(--space-4);border-radius:var(--radius-36);background:var(--color-white)}
+.hp-box .hp-labels{padding:var(--space-3) var(--space-6) var(--space-2);border-bottom:0}
+.hp-box .hp-row{margin-top:var(--space-1);padding:var(--space-6);border-bottom:0;border-radius:var(--radius-20)}
+.hp-box .hp-row::before{display:none}
+.hp-box .hp-row:nth-child(even){background:var(--color-surface)}
+@media (max-width:767px){
+  .hp-box{padding:var(--space-2);border-radius:var(--radius-28)}
+  .hp-box .hp-row{padding:var(--space-5)}
+  .hp-box .hp-issue{font-size:var(--fs-14);color:var(--color-muted)}
+  .hp-box .hp-sol .hp-ans{font-size:var(--fs-16)}
+  .hp-box .hp-row:first-of-type{margin-top:0}
+}
+
+/* ---------- Why Banfico: exactly the doc, eight tiles, four per row ---------- */
+.tw-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4)}
+.tw-tile{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--space-3);min-height:260px;padding:var(--space-8);border-radius:var(--radius-xl);background:var(--color-surface)}
+.tw-fact b{font-size:var(--fs-figure);line-height:1;font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--color-ink)}
+.tw-fact span{font-size:var(--fs-18);line-height:1.4;color:var(--color-muted)}
+.tw-fact.is-main{background:var(--g-blue)}
+.tw-fact.is-main b{color:var(--color-white)}
+.tw-fact.is-main span{color:var(--on-dark-80)}
+.tw-pt h3{font-size:var(--fs-22);line-height:1.25;font-weight:500;letter-spacing:-.015em;color:var(--color-ink)}
+.tw-pt p{font-size:var(--fs-16);line-height:1.6;color:var(--color-muted)}
+@media (max-width:1200px){ .tw-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .tw-tile{min-height:220px} }
+@media (max-width:767px){ .tw-grid{grid-template-columns:minmax(0,1fr)} .tw-tile{min-height:0;padding:var(--space-7) var(--space-6);border-radius:var(--radius-lg)} }
+
+/* Why Banfico: one bordered panel, cells divided by lines */
+.tw-grid{gap:1px;border:1px solid var(--color-line);border-radius:var(--radius-xl);background:var(--color-line);overflow:hidden}
+.tw-tile{border-radius:0;background:var(--color-white)}
+.tw-fact.is-main{background:var(--color-white)}
+.tw-fact.is-main b{color:var(--color-primary)}
+.tw-fact.is-main span{color:var(--color-muted)}
+@media (max-width:767px){ .tw-grid{border-radius:var(--radius-lg)} .tw-tile{border-radius:0} }
+
+/* Why Banfico: richer cells */
+.tw-tile{position:relative;min-height:300px;padding:var(--space-9)}
+.tw-pt .ic-tile{margin-bottom:auto;background:var(--color-surface)}
+.tw-pt h3{margin-top:var(--space-12)}
+.tw-fact b{font-size:clamp(64px,6.4vw,104px);line-height:.9;letter-spacing:-.055em;white-space:nowrap}
+.tw-fact.is-main{overflow:hidden;isolation:isolate;background:var(--g-blue)}
+.tw-fact.is-main b{color:var(--color-white)}
+.tw-fact.is-main span{color:var(--on-dark-80)}
+.tw-mark2{position:absolute;top:var(--space-9);right:var(--space-9);width:72px;opacity:.16;pointer-events:none}
+.tw-fact:not(.is-main){background:linear-gradient(180deg,var(--color-white),#F7F8F9)}
+@media (max-width:1200px){ .tw-tile{min-height:240px} }
+@media (max-width:767px){ .tw-tile{min-height:0;padding:var(--space-7) var(--space-6)} .tw-pt h3{margin-top:var(--space-8)} .tw-fact b{font-size:var(--fs-figure)} .tw-fact.is-main{min-height:200px} .tw-mark2{top:var(--space-6);right:var(--space-6);width:56px} }
+
+/* Why Banfico: every cell the same, icon, heading, line */
+.tw-tile,.tw-fact,.tw-fact.is-main,.tw-fact:not(.is-main){min-height:280px;padding:var(--space-9);background:var(--color-white)}
+.tw-pt h3,.tw-fact h3{margin-top:var(--space-12);font-size:var(--fs-24);line-height:1.2;font-weight:500;letter-spacing:-.015em;color:var(--color-ink)}
+.tw-pt p{font-size:var(--fs-16);line-height:1.6;color:var(--color-muted)}
+@media (max-width:1200px){ .tw-tile,.tw-fact{min-height:240px} }
+@media (max-width:767px){ .tw-tile,.tw-fact,.tw-fact.is-main,.tw-fact:not(.is-main){min-height:0;padding:var(--space-7) var(--space-6)} .tw-pt h3,.tw-fact h3{margin-top:var(--space-8);font-size:var(--fs-22)} }
+.tw-tile .ic-tile{color:var(--color-primary-deep)}
+
+/* ---------- Why Banfico v3: figures panel + five points, as in the doc ---------- */
+.tw-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-4);align-items:stretch}
+.tw-figs{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--space-10);border-radius:var(--radius-xl);color:var(--color-white);background:var(--g-blue);overflow:hidden;isolation:isolate}
+.tw-figs-mark{position:absolute;top:var(--space-10);right:var(--space-10);width:96px;opacity:.16;pointer-events:none}
+.tw-figs dl{display:grid;gap:var(--space-8);margin:var(--space-24) 0 0}
+.tw-figs dl>div{display:flex;flex-direction:column;gap:var(--space-2)}
+.tw-figs dt{font-size:var(--fs-figure);line-height:1;font-weight:500;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.tw-figs .is-lead dt{font-size:clamp(88px,8vw,128px);line-height:.9;letter-spacing:-.055em}
+.tw-figs dd{margin:0;font-size:var(--fs-18);line-height:1.4;color:var(--on-dark-80)}
+.tw-figs dl>div+div{padding-top:var(--space-8);border-top:1px solid var(--on-dark-20)}
+.tw-list{margin:0;padding:var(--space-2) var(--space-10);list-style:none;border:1px solid var(--color-line);border-radius:var(--radius-xl);background:var(--color-white)}
+.tw-list li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:var(--space-8);align-items:baseline;padding:var(--space-8) 0}
+.tw-list li+li{border-top:1px solid var(--color-line)}
+.tw-list h3{font-size:var(--fs-22);line-height:1.25;font-weight:500;letter-spacing:-.015em;color:var(--color-ink)}
+.tw-list p{font-size:var(--fs-16);line-height:1.6;color:var(--color-muted)}
+@media (max-width:1200px){ .tw-split{grid-template-columns:minmax(0,1fr)} .tw-figs dl{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--space-16)} .tw-figs dl>div+div{padding-top:0;border-top:0} .tw-figs .is-lead dt{font-size:var(--fs-figure);line-height:1} }
+@media (max-width:767px){
+  .tw-figs{padding:var(--space-7) var(--space-6);border-radius:var(--radius-lg)} .tw-figs-mark{top:var(--space-6);right:var(--space-6);width:56px}
+  .tw-figs dl{grid-template-columns:minmax(0,1fr);gap:var(--space-5);margin-top:var(--space-12)} .tw-figs dl>div+div{padding-top:var(--space-5);border-top:1px solid var(--on-dark-20)}
+  .tw-list{padding:var(--space-1) var(--space-6);border-radius:var(--radius-lg)} .tw-list li{grid-template-columns:minmax(0,1fr);gap:var(--space-2);padding:var(--space-6) 0} .tw-list h3{font-size:var(--fs-20)}
+}
+
+
+
+/* Why Banfico: no lines; figures spaced, points as striped rows like the tables */
+.tw-figs dl>div+div{border-top:0}
+.tw-list{padding:var(--space-4);border:0;border-radius:var(--radius-36)}
+.tw-list li{padding:var(--space-7) var(--space-6);border-radius:var(--radius-20)}
+.tw-list li+li{border-top:0;margin-top:var(--space-1)}
+.tw-list li:nth-child(odd){background:var(--color-surface)}
+@media (max-width:767px){ .tw-figs dl>div+div{border-top:0} .tw-list{padding:var(--space-2);border-radius:var(--radius-28)} .tw-list li{padding:var(--space-5)} }
+
+/* FAQs: side panel as a brand card so it doesn't read empty */
+@media (min-width:768px){
+  .fa-side-dark{position:relative;overflow:hidden;isolation:isolate;color:var(--color-white);background:var(--g-blue)}
+  .fa-side-dark .h2{font-size:var(--fs-figure-xl);line-height:.9;letter-spacing:-.05em;color:var(--color-white)}
+  .fa-side-dark .fa-cta h3{color:var(--color-white)}
+  .fa-side-dark .fa-cta p{color:var(--on-dark-80)}
+  .fa-side-dark .fa-cta-btn{color:var(--color-primary);background:var(--color-white);box-shadow:0 0 0 4px var(--on-dark-20)}
+  .fa-side-dark .fa-cta-btn:hover{background:#EBEBEB}
+  .fa-mark{position:absolute;right:-56px;top:50%;width:300px;transform:translateY(-50%);opacity:.1;pointer-events:none;z-index:-1}
+}
+@media (max-width:767px){ .fa-mark{display:none} }
+@media (min-width:1025px){ .fa-side-dark{min-height:570px} }
