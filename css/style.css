@@ -189,6 +189,8 @@ main{display:block}
 .block{position:relative;margin:var(--inset);border-radius:var(--radius-xl);padding:var(--space-30) 0;overflow:hidden}
 .block-gray{background:var(--color-surface)}
 .block-pale{background:var(--color-surface)}
+/* blocks with a background: same inner padding on all four sides (phones keep their own rhythm) */
+@media (min-width:768px){ .block,.block:is(.block-gray,.block-pale,.block-photo,.td-dark){padding-block:var(--pad)} }
 .block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-10);margin-bottom:var(--space-16)}
 .block-head .block-lede{margin-bottom:var(--space-2)}
 
@@ -546,9 +548,9 @@ main{display:block}
 .q-card:nth-child(4n+2){background:var(--g-green)}
 .q-card:nth-child(4n+3){background:var(--g-blue)}
 .q-card:nth-child(4n+4){background:var(--g-green)}
-.q-mark{width:52px;height:52px;border-radius:var(--radius-16);background:var(--color-white);color:var(--color-primary-deep);display:grid;place-items:center;margin-bottom:var(--space-10)}
+.q-mark{width:56px;height:56px;border-radius:var(--radius-16);background:var(--color-white);color:var(--color-primary-deep);display:grid;place-items:center;margin-bottom:var(--space-10)}
 .q-mark svg{width:24px;height:24px}
-.q-card blockquote{margin:0;font-size:var(--fs-h6);line-height:1.45;letter-spacing:-.01em;font-weight:300}
+.q-card blockquote{margin:0;font-size:var(--fs-h6);line-height:1.583;letter-spacing:-.01em;font-weight:300}
 .q-card blockquote .qw{display:inline-block;opacity:.18;transition:opacity .5s;transition-delay:calc(var(--i)*22ms)}
 .q-card.is-active blockquote .qw{opacity:1}
 .q-card figcaption{margin-top:auto;padding-top:var(--space-12)}
@@ -975,6 +977,23 @@ html.modal-open{overflow:hidden}
   .fa-q{padding:var(--space-5) var(--space-4);font-size:var(--fs-16)}
   .fa-a p{padding:0 var(--space-4) var(--space-5)}
 }
+
+
+/* FAQs: side panel as a brand card so it doesn't read empty */
+@media (min-width:768px){
+  .fa-side-dark{position:relative;overflow:hidden;isolation:isolate;color:var(--color-white);background:var(--g-blue)}
+  .fa-side-dark .h2{font-size:var(--fs-figure-xl);line-height:.9;letter-spacing:-.05em;color:var(--color-white)}
+  .fa-side-dark .h2:has(+.block-lede){line-height:1.2}
+  .fa-side-dark .block-lede{margin-top:var(--space-4);font-size:var(--fs-16);line-height:1.6;color:var(--color-white)}
+  .fa-side-dark .split .w{padding-right:.08em;margin-right:-.08em}
+  .fa-side-dark .fa-cta h3{color:var(--color-white)}
+  .fa-side-dark .fa-cta p{color:var(--on-dark-80)}
+  .fa-side-dark .fa-cta-btn{color:var(--color-primary);background:var(--color-white);box-shadow:0 0 0 4px var(--on-dark-20)}
+  .fa-side-dark .fa-cta-btn:hover{background:#EBEBEB}
+  .fa-mark{position:absolute;right:-56px;top:50%;width:300px;transform:translateY(-50%);opacity:.1;pointer-events:none;z-index:-1}
+}
+@media (max-width:767px){ .fa-mark{display:none} }
+@media (min-width:1025px){ .fa-side-dark{min-height:570px} }
 
 
 /* ---------- Password screen (published site) ---------- */

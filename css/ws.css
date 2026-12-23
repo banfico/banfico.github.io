@@ -114,19 +114,14 @@
 .ws-base small{display:block;font-size:var(--fs-12);color:var(--on-dark-80)}
 .ws-base b{display:block;font-size:var(--fs-18);font-weight:500}
 
-/* ---------- Banks: intro (fi-ch with a navy panel) ---------- */
-.ws-intro .fi-reg{background:var(--g-green)}
-/* regulation cards (Banks): restored */
-.fi-gaps{display:grid;gap:var(--space-3)}
-.fi-gap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-5);align-items:start;padding:var(--space-7);border-radius:var(--radius-28);transition:transform .5s var(--ease-out),box-shadow .4s}
-.fi-gap h3{font-size:var(--fs-20);font-weight:500;margin-bottom:var(--space-2)}
-.fi-gap p{font-size:var(--fs-16)}
-.fi-gap .ic-tile{color:var(--ic);background:var(--color-surface)}
-.fi-gap.spot:hover .ic-tile{color:var(--color-white);background:var(--color-primary)}
-.fi-gaps>*{--ic:var(--color-icon);--g:var(--g-blue)}
-@media (max-width:767px){ .fi-gap{padding:var(--space-6);border-radius:var(--radius-24)} }
-.ws-intro .fi-reg h3{font-size:var(--fs-h5)}
-.ws-intro .fi-reg-note{font-size:var(--fs-18);color:var(--color-white)}
+/* ---------- Banks: intro (two text blocks, left / right) ---------- */
+.ws-intro-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+.ws-intro .ws-intro-card{display:block;padding:var(--space-9);border-radius:var(--radius-32);background:var(--color-white)}
+.ws-intro .ws-intro-card.fi-reg{background:var(--g-green)}
+.ws-intro-card p{font-size:var(--fs-20);line-height:1.6;color:var(--color-ink);text-wrap:pretty}
+.ws-intro-card.fi-reg p{color:var(--color-white)}
+@media (max-width:1024px){ .ws-intro-cols{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:767px){ .ws-intro .ws-intro-card{padding:var(--space-6);border-radius:var(--radius-24)} .ws-intro-card p{font-size:var(--fs-18)} }
 
 /* ---------- Banks: key focus products ---------- */
 .ws-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
@@ -338,6 +333,7 @@
 /* challenge cards on a grey section: white plates */
 .block-gray .ic-uc .uc-card{background:var(--color-white)}
 .block-gray .ic-uc .uc-card .ic-tile{background:var(--color-surface)}
+@media (min-width:768px) and (max-width:1024px){ .block-gray .ic-uc.uc-grid-4{grid-template-columns:repeat(2,1fr)} }
 
 /* ---------- Solutions: product groups (Banks) ---------- */
 .ws-group{display:grid;gap:var(--space-4)}
@@ -489,10 +485,10 @@
 .ws-cat2-list{display:grid;gap:var(--space-4)}
 .ws-pr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-12);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-12);border-radius:var(--radius-36);background:var(--color-surface)}
 .ws-pr-main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-5);padding:var(--space-9) 0}
-.ws-pr-name{display:flex;align-items:center;gap:var(--space-3);font-size:var(--fs-14);color:var(--color-muted)}
-.ws-pr-name .ic-tile{width:44px;height:44px;border-radius:var(--radius-12);background:var(--color-white);color:var(--color-primary)}
-.ws-pr-name .ic-tile svg{width:24px;height:24px}
-.ws-pr-title{margin:var(--space-1) 0 0;font-size:var(--fs-h4);line-height:1.15;font-weight:500;letter-spacing:-.025em;color:var(--color-ink)}
+.ws-pr-name{display:flex;align-items:center;gap:var(--space-4);font-size:var(--fs-h6);line-height:1.25;font-weight:590;letter-spacing:-.015em;color:var(--color-ink)}
+.ws-pr-name .ic-tile{flex:none;width:52px;height:52px;border-radius:var(--radius-16);background:var(--color-white);color:var(--color-primary)}
+.ws-pr-name .ic-tile svg{width:28px;height:28px}
+.ws-pr-title{margin:var(--space-1) 0 0;font-size:var(--fs-h4);line-height:1.3;font-weight:590;letter-spacing:-.025em;color:var(--color-ink)}
 .ws-pr-title span{color:var(--color-muted-2)}
 .ws-pr-text{display:grid;gap:var(--space-3)}
 .ws-pr-text p{font-size:var(--fs-16);line-height:1.65;color:var(--color-muted)}
@@ -519,22 +515,21 @@
   .ws-pr-main .btn{white-space:normal;height:auto;min-height:48px;padding-top:var(--space-3);padding-bottom:var(--space-3);text-align:left;line-height:1.3}
 }
 
-/* ---------- Banks products v4: gradient panels, alternating sides ---------- */
+/* ---------- Banks products v4: gradient panels, text left / panel right ---------- */
 .ws-pr-side{position:relative;overflow:hidden;isolation:isolate;color:var(--color-white);background:var(--g-blue);gap:var(--space-7)}
 .ws-pr:nth-child(even) .ws-pr-side{background:var(--g-green)}
 .ws-pr-mark{position:absolute;top:28px;right:28px;width:72px;opacity:.14;pointer-events:none}
 .ws-pr-stat{display:flex;flex-direction:column;gap:var(--space-2);padding-right:var(--space-18)}
 .ws-pr-stat b{font-size:var(--fs-figure-xs);line-height:1;font-weight:500;letter-spacing:-.04em;white-space:nowrap}
 .ws-pr-stat b small{font-size:.42em;font-weight:500;letter-spacing:-.01em;margin-left:.15em;color:var(--on-dark-70)}
-.ws-pr-stat span{font-size:var(--fs-16);line-height:1.5;color:var(--on-dark-80);max-width:280px}
-.ws-pr-side .ws-pr-k{color:var(--on-dark-60)}
+.ws-pr-stat span{font-size:var(--fs-16);line-height:1.5;color:var(--on-dark-80);text-wrap:balance}
+.ws-pr-side .ws-pr-k{font-weight:700;line-height:1.5;color:var(--color-white)}
 .ws-pr-side .ws-checks li{color:var(--color-white)}
-.ws-pr-side .ws-checks svg{background:var(--on-dark-14);color:var(--color-green-light)}
-.ws-pr-side .ws-pr-bey{color:var(--on-dark-80)}
-/* accent panel always on the left, half and half with the copy */
+.ws-pr-side .ws-checks svg{padding:0;border-radius:0;background:none;color:var(--color-green-light)}
+.ws-pr-side .ws-pr-bey{color:var(--color-white)}
+/* accent panel always on the right, half and half with the copy */
 @media (min-width:1025px){
-  .ws-pr{grid-template-columns:repeat(2,minmax(0,1fr));padding:var(--space-3) var(--space-12) var(--space-3) var(--space-3)}
-  .ws-pr-side{order:-1}
+  .ws-pr{grid-template-columns:repeat(2,minmax(0,1fr));padding:var(--space-3) var(--space-3) var(--space-3) var(--space-12)}
 }
 @media (max-width:767px){ .ws-pr-mark{top:20px;right:20px;width:48px} .ws-pr-stat{padding-right:var(--space-14)} }
 /* products head + category spacing */
@@ -634,3 +629,33 @@
 .ws-pr-more[aria-expanded="true"]::after{margin-top:4px;transform:rotate(-135deg)}
 .ws-pr-more:hover{text-decoration:underline;text-underline-offset:3px}
 .ws-pr-more:focus-visible{outline:2px solid var(--color-primary);outline-offset:4px;border-radius:4px}
+/* Banks: product row in five equal columns, lede wraps as in the layout */
+@media (min-width:1025px){ #products .ws-cat-head .block-lede{max-width:908px} }
+@media (min-width:1367px){ #products .ws-prow5{grid-template-columns:repeat(5,minmax(max-content,1fr));justify-content:stretch;gap:var(--space-5)} }
+/* phones: the long figure line needs the corner the mark sits in */
+@media (max-width:767px){ #p-td .ws-pr-mark{display:none} #p-td .ws-pr-stat{padding-right:0} }
+@media (max-width:359px){ #p-td .ws-pr-stat b small{font-size:.32em} }
+.ws-nb{font-style:normal;white-space:nowrap}
+/* panel headed by a phrase instead of a figure */
+.ws-pr-stat.is-text b{font-size:var(--fs-h5);line-height:1.2;letter-spacing:-.02em;white-space:normal;text-wrap:balance}
+/* More than compliance: more air between and inside the cards */
+.ws-gain{gap:var(--space-16)}
+.ws-gain-list{gap:var(--space-6)}
+.ws-gain-list li{gap:var(--space-7)}
+.ws-gain-list h3{margin-bottom:var(--space-4)}
+@media (min-width:1280px){ .ws-gain-list li{padding:var(--space-9)} }
+@media (max-width:767px){ .ws-gain{gap:var(--space-10)} .ws-gain-list{gap:var(--space-4)} .ws-gain-list li{gap:var(--space-5)} }
+/* Corporates, check the batch: heading left, copy right, tops aligned */
+.ws-check{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--space-5) var(--space-14);align-items:start}
+.ws-check>.pp-kicker{grid-column:1/-1;margin:0}
+.ws-check-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-6)}
+.ws-check-lede{font-size:var(--fs-lede-lg);line-height:1.4;letter-spacing:-.015em;color:var(--color-muted-2)}
+.ws-check-lede b{font-weight:500;color:var(--color-ink)}
+.ws-check .ws-note{max-width:640px}
+.ws-check .btn{margin-top:var(--space-3)}
+@media (max-width:1024px){ .ws-check{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:767px){ .ws-check-copy{gap:var(--space-5)} .ws-check .btn{width:100%} }
+/* Corporates, How it connects: button under the text (as in Figma) */
+.block-gray .ws-plan{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:var(--space-5)}
+@media (min-width:768px){ .block-gray .ws-plan{padding:var(--space-9)} }
+.block-gray .ws-plan p{color:var(--color-white)}

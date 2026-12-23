@@ -28,6 +28,7 @@
 
 /* ---------- Sections ---------- */
 .cst-sec{padding:var(--space-24) 0}
+@media (min-width:768px){ .cst-sec{padding:var(--pad) 0} }
 .cst-facts-lg{margin-bottom:var(--space-20)}
 .cst-facts-lg li{padding:var(--space-8);border-radius:var(--radius-lg);background:var(--color-surface)}
 .cst-facts-lg b{font-size:var(--fs-48)}

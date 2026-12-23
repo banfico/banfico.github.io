@@ -78,7 +78,7 @@
 .td-ba-card p+p{margin-top:var(--space-2)}
 
 /* ---------- How Banfico helps ---------- */
-.td-plain{padding:var(--space-30) 0 var(--space-24)}
+.td-plain{padding:var(--pad) 0}
 .hp{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.62fr);gap:var(--space-14);align-items:start}
 .hp-lead{position:sticky;top:112px;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-12);min-height:620px;padding:var(--space-9);border-radius:var(--radius-32);color:var(--color-white);overflow:hidden;isolation:isolate;background:var(--g-green)}
 .hp-lead::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.85;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncG type='linear' slope='1.8' intercept='-.4'/%3E%3CfeFuncB type='linear' slope='1.8' intercept='-.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:180px 180px}
@@ -168,7 +168,7 @@
 .td-feat li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:var(--radius-round);background:var(--color-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.6 2.5L14 7.5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
 
 /* ---------- Why Banfico: stats + proof ---------- */
-.td-why{padding:var(--space-30) 0 var(--space-24)}
+.td-why{padding:var(--pad) 0}
 .td-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,220px);gap:var(--space-4)}
 .td-stat{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-4);padding:var(--space-7);border-radius:var(--radius-lg);background:var(--color-surface);overflow:hidden;isolation:isolate}
 .td-stat-main{grid-column:span 2;grid-row:span 2;padding:var(--space-10);color:var(--color-white);background:var(--g-blue)}
@@ -503,15 +503,26 @@
 .tw-list li:nth-child(odd){background:var(--color-surface)}
 @media (max-width:767px){ .tw-figs dl>div+div{border-top:0} .tw-list{padding:var(--space-2);border-radius:var(--radius-28)} .tw-list li{padding:var(--space-5)} }
 
-/* FAQs: side panel as a brand card so it doesn't read empty */
-@media (min-width:768px){
-  .fa-side-dark{position:relative;overflow:hidden;isolation:isolate;color:var(--color-white);background:var(--g-blue)}
-  .fa-side-dark .h2{font-size:var(--fs-figure-xl);line-height:.9;letter-spacing:-.05em;color:var(--color-white)}
-  .fa-side-dark .fa-cta h3{color:var(--color-white)}
-  .fa-side-dark .fa-cta p{color:var(--on-dark-80)}
-  .fa-side-dark .fa-cta-btn{color:var(--color-primary);background:var(--color-white);box-shadow:0 0 0 4px var(--on-dark-20)}
-  .fa-side-dark .fa-cta-btn:hover{background:#EBEBEB}
-  .fa-mark{position:absolute;right:-56px;top:50%;width:300px;transform:translateY(-50%);opacity:.1;pointer-events:none;z-index:-1}
+/* Why Banfico (shared): figures panel + five points */
+.fw-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-4);align-items:stretch}
+.fw-stats{min-height:0;justify-content:space-between;gap:var(--space-12)}
+.fw-stats .tw-mark{width:96px;height:96px;margin-bottom:0}
+.fw-lead .tw-num{margin-top:0}
+.fw-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin:0;padding:0;list-style:none}
+.fw-sub li{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-5) var(--space-6);border-radius:var(--radius-20);background:var(--on-dark-8)}
+.fw-sub b{font-size:var(--fs-figure-xs);line-height:1;font-weight:500;letter-spacing:-.04em;color:var(--color-white);font-variant-numeric:tabular-nums}
+.fw-sub span{font-size:var(--fs-16);line-height:1.4;color:var(--on-dark-80)}
+.fw-list{display:flex;flex-direction:column;gap:var(--space-1);margin:0;padding:0;list-style:none}
+.fw-item{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:var(--space-8);padding:var(--space-7) var(--space-6);border-radius:var(--radius-20)}
+.fw-item:nth-child(odd){background:var(--color-surface)}
+.fw-item h3{margin:0;font-size:var(--fs-22);line-height:1.3;font-weight:500;letter-spacing:-.01em;color:var(--color-ink)}
+.fw-item p{margin:0;font-size:var(--fs-16);line-height:1.6;color:var(--color-muted)}
+@media (max-width:1024px){.fw-grid{grid-template-columns:1fr}}
+@media (max-width:767px){
+  .fw-stats{padding:var(--space-7) var(--space-6);gap:var(--space-8)}
+  .fw-stats .tw-mark{width:64px;height:64px}
+  .fw-sub{gap:var(--space-3)}
+  .fw-sub li{padding:var(--space-4)}
+  .fw-item{grid-template-columns:1fr;gap:var(--space-2);padding:var(--space-6)}
+  .fw-item h3{font-size:var(--fs-20)}
 }
-@media (max-width:767px){ .fa-mark{display:none} }
-@media (min-width:1025px){ .fa-side-dark{min-height:570px} }

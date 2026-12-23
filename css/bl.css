@@ -45,7 +45,7 @@
 .ar-body>*+*{margin-top:var(--space-6)}
 .ar-body h2{margin-top:var(--space-14);font-size:var(--fs-h4);line-height:1.25;font-weight:500;letter-spacing:-.02em;scroll-margin-top:120px}
 .ar-body>h2:first-child{margin-top:0}
-.ar-body ul{padding-left:var(--space-6)}
+.ar-body ul{padding-left:var(--space-6);list-style:disc}
 .ar-body li+li{margin-top:var(--space-3)}
 .ar-body li::marker{color:var(--color-primary)}
 .ar-body blockquote{padding:var(--space-8) var(--space-10);border-radius:var(--radius-lg);font-size:var(--fs-22);line-height:1.45;letter-spacing:-.01em;background:var(--color-surface)}
