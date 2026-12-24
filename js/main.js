@@ -62,8 +62,11 @@
   loops.forEach((l) => vio.observe(l.vids[0]));
 
   /* ---------- No lone word on the last line of titles and subtitles ---------- */
+  const phone = matchMedia("(max-width:767px)"), compact = matchMedia("(max-width:1024px)");
   $$("h1, h2, h3, h4, [class*='lede'], .hero-title .line").forEach((el) => {
     if (el.closest("template") || el.classList.contains("split")) return;
+    // phones and tablets: a glued pair can be wider than the card and get cut off; text-wrap:balance handles titles there
+    if (compact.matches && !el.matches("[class*='lede']")) return;
     const texts = [];
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     let n; while ((n = tw.nextNode())) if (n.textContent.trim()) texts.push(n);
@@ -834,8 +837,9 @@
       const on = !it.classList.contains("is-open");
       items.forEach((o) => setOpen(o, o === it && on));
     }));
-    // reserve the height of the longest answer so the card never jumps
+    // reserve the height of the longest answer so the card never jumps (not on phones: it leaves a blank area there)
     const fit = () => {
+      if (phone.matches) { faq.style.minHeight = ""; return; }
       const was = items.map((it) => it.classList.contains("is-open"));
       faq.classList.add("measuring");
       faq.style.minHeight = "";

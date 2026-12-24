@@ -79,3 +79,6 @@
   .sc-phones{flex-direction:column;width:100%}
   .sc-phone{justify-content:center}
 }
+
+/* Phones: portal addresses wrap instead of being cut with an ellipsis */
+@media (max-width:1024px){ .sc-link small{white-space:normal;overflow-wrap:anywhere} }

@@ -475,7 +475,7 @@
   .hm-certs{position:relative;bottom:auto;flex-wrap:wrap;padding-bottom:var(--space-10)}
   .hm-certs-row{flex-wrap:wrap;row-gap:var(--space-4)}
   .hx{margin:0 auto}
-  .hm-hero .hero-grid{grid-template-columns:1fr;padding-block:var(--space-18)}
+  .hm-hero .hero-grid{grid-template-columns:minmax(0,1fr);padding-block:var(--space-18)}
   .stats-head{flex-direction:column;align-items:flex-start;gap:var(--space-5)}
   .nb{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:var(--space-4)}
   .nb-neck{display:none}
@@ -500,8 +500,9 @@
   .hm-ctas .btn{flex:1 1 auto;justify-content:center}
   .hm-stats{padding:var(--space-18) 0 var(--space-16)}
   .nb{grid-template-columns:1fr}
-  .nb-card{padding:var(--space-6);min-height:200px}
+  .nb-card{padding:var(--space-6);min-height:0}
   .nb-main{padding:var(--space-7) var(--space-6)}
+  .nb-main .nb-copy{margin-bottom:0}
   .nb-year{grid-template-columns:1fr;gap:var(--space-5)}
   .sc-foot{flex-direction:column;align-items:flex-start}
   .rv-flow{gap:var(--space-2)}

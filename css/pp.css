@@ -487,3 +487,9 @@
 
 /* kicker on a dark surface */
 .pp-kicker.is-on-dark{color:var(--on-dark-70)}
+
+/* Phones: only the label keeps clear of the corner mark, the countdown uses the full card width */
+@media (max-width:767px){
+  .ic-reg-main>div{padding-right:0}
+  .ic-reg-main>div>.pp-kicker{padding-right:var(--space-18)}
+}

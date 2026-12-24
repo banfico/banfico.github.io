@@ -32,6 +32,7 @@ p,li,[class*="lede"]{text-wrap:pretty}
 
 /* ---------- Buttons ---------- */
 .btn{--h:48px;position:relative;display:inline-flex;align-items:center;gap:var(--space-3);height:var(--h);padding:0 var(--space-5) 0 var(--space-6);border-radius:var(--radius-20);font-size:var(--fs-16);font-weight:500;line-height:1;white-space:nowrap;transition:background-color .2s,color .2s}
+.i-arrow{flex:none}
 .btn .i-arrow{width:20px;height:20px;transition:transform .45s var(--ease-out)}
 .btn:hover .i-arrow{transform:translateX(4px)}
 .btn-primary{background:var(--color-primary);color:var(--color-white)}
@@ -395,24 +396,26 @@ main{display:block}
 .gw-earth img{width:24px;height:24px}
 .gw-logo{height:52px;width:auto;max-width:152px;object-fit:contain;mix-blend-mode:multiply}
 @media (max-width:1366px){
-  .gateway{grid-template-columns:1fr;gap:var(--space-12)}
+  .gateway{grid-template-columns:minmax(0,1fr);gap:var(--space-12)}
   .gw-diagram{justify-content:center}
 }
-@media (max-width:767px){
+@media (max-width:960px){
   .gw-diagram{flex-direction:column}
+  .neck-h{transform:rotate(90deg);margin:-12px 0}
+}
+@media (max-width:767px){
   .gw-source{width:100%;max-width:260px}
   .gw-node{border-radius:var(--radius-28);padding:var(--space-5)}
   .gw-node b{font-size:var(--fs-20)}.gw-node small{font-size:var(--fs-14)}
   .gw-mark,.gw-mark img{width:68px;height:68px}
-  .neck-h{transform:rotate(90deg);margin:-12px 0}
-  .gw-panel{width:100%;padding:var(--space-4) var(--space-3);gap:var(--space-3);border-radius:var(--radius-24)}
-  .gw-col{width:calc(50% - 4px);min-width:0}
+  .gw-panel{width:100%;padding:var(--space-4) var(--space-3);gap:var(--space-2);border-radius:var(--radius-24)}
+  .gw-col{flex:1 1 0;width:auto;min-width:0}
   .gw-col-title{font-size:var(--fs-12);margin-bottom:var(--space-3);text-align:center;min-height:32px}
   .gw-tile{height:72px;padding:var(--space-2);gap:var(--space-2);border-radius:var(--radius-20)}
   .gw-flag{width:24px;height:24px;border-radius:var(--radius-8);border-width:1px}
-  .gw-flag+.gw-flag{margin-left:-16px}
+  .gw-flag+.gw-flag{margin-left:-18px}
   .gw-earth{padding:var(--space-1)}.gw-earth img{width:16px;height:16px}
-  .gw-logo{height:32px;max-width:80px}
+  .gw-logo{height:32px;max-width:80px;min-width:0;flex:0 1 auto}
   .neck-v{width:36px;height:20px}
 }
 
@@ -745,7 +748,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .burger{display:block}
   .header-inner{grid-template-columns:1fr auto}
   .hero-card{min-height:0}
-  .hero-grid{grid-template-columns:1fr;padding-block:var(--space-18)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);padding-block:var(--space-18)}
   .verify-card{margin:0 auto}
   .bento{grid-template-columns:1fr}
   .bento-map{grid-template-columns:1fr;min-height:520px;align-items:end}
@@ -763,6 +766,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .hero{padding-top:var(--space-18)}
   .hero-card{min-height:0}
   .hero-grid{padding-block:var(--space-14);gap:var(--space-10)}
+  .hero-title:first-child{margin-top:0}
   .vc-head{padding:var(--space-5)}
   .vc-rows{padding:var(--space-2) var(--space-5)}
   .vc-foot{padding:var(--space-4) var(--space-5) var(--space-5)}
@@ -789,6 +793,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .ba-diagram{height:200px}
   .seg{display:flex}
   .seg button{flex:1;justify-content:center;padding:0 var(--space-3);font-size:var(--fs-14)}
+  .seg:not(.fi-seg) button{flex:1 1 auto;white-space:nowrap}
   .cov{padding:var(--space-5) var(--space-4) var(--space-7)}
   .ul-tabs{gap:var(--space-5);overflow-x:auto;scrollbar-width:none}
   .ul-tabs button{white-space:nowrap;font-size:var(--fs-14)}
@@ -797,11 +802,11 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .pf-row{grid-template-columns:80px minmax(0,1fr)}
   .pf-sort input{width:auto;flex:1}
   .q-intro{padding:var(--space-14) var(--space-6) var(--space-8);min-height:0}
-  .q-logo{top:24px;right:24px;width:56px}
+  .q-logo{top:20px;right:20px;width:32px}
   .q-nav{margin-top:var(--space-10)}
-  .q-card{padding:var(--space-10) var(--space-6) var(--space-8);min-height:440px}
+  .q-card{padding:var(--space-10) var(--space-6) var(--space-8);min-height:0}
   .ct-shell{border-radius:calc(var(--radius-lg) + var(--radius-12))}
-  .contact-card{min-height:0;padding:var(--space-6);gap:var(--space-16);border-radius:var(--radius-lg)}
+  .contact-card{min-height:0;padding:var(--space-6);gap:var(--space-10);border-radius:var(--radius-lg)}
   .cform{grid-template-columns:1fr;padding:var(--space-6) var(--space-3) var(--space-3)}
   .f-top{flex-direction:column;align-items:flex-start}
   .f-tag{font-size:var(--fs-20)}
@@ -868,7 +873,10 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation-dura
   .ba-copy{width:auto}
   .card .big-figure,.big-figure{line-height:80px}
   .ba-copy h3,.bm-copy h3,.adv-card h3{font-size:var(--fs-22);line-height:27px}
-  .adv-card{min-height:0;border-radius:var(--radius-28)}
+  .adv-card{min-height:0;padding:var(--space-6);border-radius:var(--radius-28)}
+  .adv-card .ic-tile{margin-bottom:var(--space-10)}
+  .bm-copy{width:auto}
+  .bm-map{margin:var(--space-6) 0 0}
   .bento-api,.bento-map{border-radius:var(--radius-28);padding:var(--space-6)}
 }
 
@@ -1103,3 +1111,9 @@ html.locked body{overflow:hidden}
 @media (min-width:1025px){ .block-lede.lede-5{max-width:384px} }
 @media (min-width:1025px){ .block-lede.lede-fit{max-width:none} }
 @media (min-width:1025px){ .block-lede.lede-2{max-width:none;white-space:nowrap} }
+
+/* Headings on phones and tablets: the glued last two words may break, or a long pair runs out of its card;
+   text-wrap:balance keeps a single word off the last line */
+@media (max-width:1024px){ :is(h1,h2,h3,h4,h5) .nw{white-space:normal} }
+/* narrow tablets: four columns leave no room for long words in card titles */
+@media (min-width:768px) and (max-width:900px){ .uc-grid-4{grid-template-columns:repeat(2,1fr)} }
