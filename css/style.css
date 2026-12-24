@@ -223,10 +223,11 @@ main{display:block}
    so the photo arriving a moment later doesn't read as a flash */
 .hero-card:has(.hero-img){background:#033246}
 .hero-card:has(.hero-img[src*="hero-avs"]),.hero-card:has(.hero-img[src*="hero-fi"]){background:#1C3B40}
-.hero-tex{position:absolute;left:-12%;top:-12%;width:124%;height:124%;max-width:none;object-fit:cover;opacity:.95;filter:hue-rotate(34deg) saturate(.7) brightness(.62);animation:heroDrift 26s var(--ease-in-out) infinite alternate;transform:translate3d(var(--px,0),var(--py,0),0)}
-.hero-tex{transition:opacity 1.6s linear}
-.hero-tex.xf-off{opacity:0!important}
-.hero-tex.hero-img{opacity:1;filter:saturate(.9) brightness(.82)}
+/* The photo and its three blurred copies move as one: only .hero-art is animated, so they share a single compositor layer.
+   Animating each image made 7 full-screen layers (~800 MB of video memory on retina) and the header menu blinked when Chrome ran out of it */
+.hero-art{position:absolute;left:-12%;top:-12%;width:124%;height:124%;animation:heroDrift 26s var(--ease-in-out) infinite alternate;transform:translate3d(0,0,0)}
+.hero-tex{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.hero-tex.hero-img{filter:saturate(.9) brightness(.82)}
 .hero-tex.hero-blur{filter:saturate(.9) brightness(.82) blur(20px);-webkit-mask-image:linear-gradient(90deg,#000 41.9%,transparent 66.1%);mask-image:linear-gradient(90deg,#000 41.9%,transparent 66.1%)}
 .hero-tex.hero-blur.hb2{filter:saturate(.9) brightness(.82) blur(10px);-webkit-mask-image:linear-gradient(90deg,#000 62.1%,transparent 82.3%);mask-image:linear-gradient(90deg,#000 62.1%,transparent 82.3%)}
 .hero-tex.hero-blur.hb3{filter:saturate(.9) brightness(.82) blur(4px);-webkit-mask-image:linear-gradient(90deg,#000 78.2%,transparent 90.3%);mask-image:linear-gradient(90deg,#000 78.2%,transparent 90.3%)}
