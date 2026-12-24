@@ -249,7 +249,7 @@
   const triggers = $$(".nav-trigger");
   const panels = Object.fromEntries($$(".mega-panel").map((p) => [p.dataset.panel, p]));
   const order = triggers.map((t) => t.dataset.menu);
-  const mega = { open: false, current: null, openTimer: 0, closeTimer: 0 };
+  const mega = { open: false, current: null, pending: null, openTimer: 0, closeTimer: 0 };
 
   const layoutMega = (trigger, panel) => {
     const tr = trigger.getBoundingClientRect();
@@ -271,7 +271,9 @@
   };
 
   const openMenu = (name) => {
+    clearTimeout(mega.openTimer);
     clearTimeout(mega.closeTimer);
+    mega.pending = null;
     const trigger = triggers.find((t) => t.dataset.menu === name);
     const panel = panels[name];
     if (!panel || mega.current === name) return;
@@ -279,6 +281,12 @@
     const dir = prev ? Math.sign(order.indexOf(name) - order.indexOf(prev)) : 0;
 
     if (!mega.open) {
+      // reopened while still fading out: no entrance, the panel is already on screen
+      if (getComputedStyle(megaEl).visibility === "hidden") {
+        Object.values(panels).forEach((p) => p.classList.remove("is-intro"));
+        void megaEl.offsetWidth; // restart the entrance animation
+        panel.classList.add("is-intro");
+      }
       megaEl.classList.remove("is-ready");
       layoutMega(trigger, panel);
       void megaEl.offsetWidth;
@@ -314,6 +322,7 @@
       megaEl.setAttribute("aria-hidden", "true");
       triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
       Object.values(panels).forEach((p) => { p.style.setProperty("--dir", 0); p.classList.remove("is-active"); });
+      mega.pending = null;
       placePill(null);
       mega.open = false;
       mega.current = null;
@@ -327,7 +336,9 @@
       if (!isDesktopNav()) return;
       clearTimeout(mega.openTimer);
       clearTimeout(mega.closeTimer);
-      mega.openTimer = setTimeout(() => openMenu(t.dataset.menu), mega.open ? 0 : 70);
+      // open or switch only when the pointer rests on an item, not while it sweeps across the header
+      mega.pending = t.dataset.menu;
+      mega.openTimer = setTimeout(() => openMenu(t.dataset.menu), mega.open ? 130 : 70);
     });
     t.addEventListener("click", () => {
       // sections have no page of their own: on desktop the trigger only opens its menu
@@ -344,8 +355,13 @@
       }
     });
   });
-  $$(".nav-link").forEach((l) => l.addEventListener("mouseenter", () => closeMenu()));
-  megaEl.addEventListener("mouseenter", () => clearTimeout(mega.closeTimer));
+  $$(".nav-link").forEach((l) => l.addEventListener("mouseenter", () => { mega.pending = null; closeMenu(); }));
+  megaEl.addEventListener("mouseenter", () => {
+    if (!mega.open) return;
+    clearTimeout(mega.closeTimer);
+    // went down into the panel before the switch fired: show the menu of the last hovered item
+    if (mega.pending) openMenu(mega.pending);
+  });
   megaEl.addEventListener("mouseleave", () => closeMenu());
   nav.addEventListener("mouseleave", (e) => { if (!megaEl.contains(e.relatedTarget)) closeMenu(); });
   scrim.addEventListener("click", () => closeMenu(true));

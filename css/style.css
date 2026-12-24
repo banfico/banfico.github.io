@@ -109,18 +109,21 @@ html.js .split:not(.is-split){visibility:hidden;animation:split-fallback 0s 2s f
    One panel for all four menus. Two layouts:
    html[data-menu="full"]    full-width panel attached under the header (default)
    html[data-menu="compact"] floating panel that morphs between triggers      */
-.mega{position:absolute;z-index:4;top:calc(100% - 16px);left:0;width:var(--mw,600px);height:var(--mh,300px);transform:translateX(var(--mx,0px));pointer-events:none;visibility:hidden}
-.mega.is-ready{transition:transform .55s var(--ease-out),width .55s var(--ease-out),height .55s var(--ease-out)}
-.mega.is-open{pointer-events:auto;visibility:visible}
-.mega-bg{position:absolute;inset:0;border-radius:var(--radius-24);background:var(--color-white);box-shadow:0 0 0 1px rgba(20,27,52,.06),0 30px 80px -20px rgba(4,30,60,.35),0 10px 30px -10px rgba(4,30,60,.18);clip-path:inset(0 0 100% 0 round 24px);opacity:0;transition:clip-path .6s var(--ease-out),opacity .3s}
-.mega.is-open .mega-bg{clip-path:inset(0 0 0 0 round 24px);opacity:1}
+.mega{position:absolute;z-index:4;top:calc(100% - 16px);left:0;width:var(--mw,600px);height:var(--mh,300px);transform:translateX(var(--mx,0px));pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.mega:not(.is-open) .mega-panel{transition-delay:.2s} /* closing: the text stays put and fades with the whole .mega */
+.mega.is-open{pointer-events:auto;opacity:1;visibility:visible;transition:opacity .15s}
+.mega.is-open.is-ready{transition:opacity .15s,transform .55s var(--ease-out),width .55s var(--ease-out),height .55s var(--ease-out)}
+.mega-bg{position:absolute;inset:0;border-radius:var(--radius-24);background:var(--color-white);box-shadow:0 0 0 1px rgba(20,27,52,.06),0 30px 80px -20px rgba(4,30,60,.35),0 10px 30px -10px rgba(4,30,60,.18);clip-path:inset(0 0 100% 0 round 24px);opacity:0;transition:clip-path 0s .2s,opacity 0s .2s} /* on close the whole .mega fades, the background stays under the text until then */
+.mega.is-open .mega-bg{clip-path:inset(0 0 0 0 round 24px);opacity:1;transition:clip-path .6s var(--ease-out),opacity .3s}
 .mega-caret{position:absolute;z-index:1;top:-8px;left:var(--cx,40px);width:16px;height:16px;background:var(--color-white);border-radius:var(--radius-4);transform:translateX(-50%) rotate(45deg) scale(0);transition:left .55s var(--ease-out),transform .35s var(--ease-out)}
 .mega.is-open .mega-caret{transform:translateX(-50%) rotate(45deg) scale(1);transition-delay:0s,.12s}
 .mega-viewport{position:absolute;inset:0;overflow:hidden;border-radius:var(--radius-24)}
-.mega-panel{position:absolute;top:0;left:0;width:max-content;opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,0)*60px));transition:opacity .35s var(--ease-out),transform .55s var(--ease-out),visibility 0s .35s}
-.mega-panel.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease-out) .08s,transform .55s var(--ease-out),visibility 0s}
-.mega-panel.is-active .mega-inner>*{animation:megaItem .6s var(--ease-out) both;animation-delay:calc(var(--i,0)*60ms + 60ms)}
-.mega-panel.is-active .mega-items>*{animation:megaItem .6s var(--ease-out) both;animation-delay:calc(var(--i,0)*35ms + 120ms)}
+.mega-panel{position:absolute;top:0;left:0;width:max-content;opacity:0;visibility:hidden;transform:translateX(calc(var(--dir,0)*60px));transition:opacity .12s linear,transform .55s var(--ease-out),visibility 0s .12s}
+.mega-panel.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .12s linear,transform .55s var(--ease-out),visibility 0s}
+/* the .12s fade is shorter than the switch delay in main.js, so fades never pile up;
+   items cascade in only when the menu opens from closed (.is-intro, main.js); switching between menus is a plain crossfade, otherwise it blinks */
+.mega-panel.is-intro .mega-inner>*{animation:megaItem .6s var(--ease-out) both;animation-delay:calc(var(--i,0)*60ms + 60ms)}
+.mega-panel.is-intro .mega-items>*{animation:megaItem .6s var(--ease-out) both;animation-delay:calc(var(--i,0)*35ms + 120ms)}
 @keyframes megaItem{from{opacity:0;transform:translateY(10px)}}
 
 /* dimming: plain tint, no blur (blur smeared the page edges) */
@@ -161,7 +164,7 @@ html[data-menu="full"] .mega-bg{border-radius:0 0 var(--radius-28) var(--radius-
 html[data-menu="full"] .mega.is-open .mega-bg{clip-path:inset(0 0 0 0 round 0 0 28px 28px)}
 html[data-menu="full"] .mega-viewport{border-radius:0 0 var(--radius-28) var(--radius-28)}
 html[data-menu="full"] .mega-caret{display:none}
-html[data-menu="full"] .mega.is-ready{transition:height .55s var(--ease-out)}
+html[data-menu="full"] .mega.is-open.is-ready{transition:opacity .15s,height .55s var(--ease-out)}
 html[data-menu="full"] .mega-panel{width:var(--mw,100vw);transform:translateX(calc(var(--dir,0)*40px))}
 html[data-menu="full"] .mega-panel.is-active{transform:none}
 html[data-menu="full"] .mega-inner{max-width:1440px;margin:0 auto;padding:var(--space-7) var(--space-16) var(--space-10);grid-template-columns:minmax(0,1fr) 340px;gap:var(--space-12);border-top:1px solid var(--color-line)}
