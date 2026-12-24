@@ -149,7 +149,7 @@ html.js .split:not(.is-split){visibility:hidden;animation:split-fallback 0s 2s f
 .mega-card:hover .mc-bg{transform:scale(1.08) rotate(1deg)}
 .mc-kicker{align-self:flex-start;font-size:var(--fs-12);padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);background:var(--on-dark-14);border:1px solid var(--on-dark-20)}
 .mc-title{font-size:var(--fs-20);line-height:1.3;font-weight:500;letter-spacing:-.01em;margin-top:var(--space-2)}
-.mc-text{font-size:var(--fs-14);line-height:1.55;color:var(--on-dark-80)}
+.mc-text{font-size:var(--fs-14);line-height:1.55;color:var(--color-white)}
 .mc-cta{margin-top:auto;display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--fs-14);font-weight:500}
 .mc-cta .i-arrow{width:20px;height:20px;transition:transform .4s var(--ease-out)}
 .mega-card:hover .mc-cta .i-arrow{transform:translateX(4px)}

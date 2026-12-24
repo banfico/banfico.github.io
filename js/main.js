@@ -761,6 +761,25 @@
   const tpl = $("template[data-contact-form]");
   const pageForm = tpl ? $("form", tpl.content) : $("[data-form]:not([data-newsletter])");
 
+  /* ---------- Copy buttons: data-copy holds the text, the next element announces the result ---------- */
+  $$("[data-copy]").forEach((btn) => {
+    const note = btn.nextElementSibling;
+    let timer;
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) {
+        // clipboard access refused: select the visible text and copy the selection
+        const sel = getSelection();
+        sel.selectAllChildren(btn.previousElementSibling);
+        if (!document.execCommand("copy")) return; // the text stays selected, ready for Ctrl/Cmd+C
+        sel.removeAllRanges();
+      }
+      btn.classList.add("is-done");
+      note.textContent = "Copied";
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.classList.remove("is-done"); note.textContent = ""; }, 2000);
+    });
+  });
+
   /* ---------- Contact modal: every CTA opens the form in a dialog ---------- */
   if (pageForm && window.HTMLDialogElement) {
     const dlg = document.createElement("dialog");
