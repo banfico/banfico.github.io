@@ -1,0 +1,59 @@
+/* The hero of every page: one background picture, one illustration, text on top. Loaded last. */
+
+/* ---------- Hero: background image < illustration image < text ---------- */
+.bf-hero .hero-bg::after{display:none}
+.bf-hero .hero-card{background:var(--hero-base,#033246);align-items:stretch}
+.bf-hero .hero-tex{filter:none}
+.bf-hero .hero-art.is-still{animation:none;left:0;top:0;width:100%;height:100%}
+.bf-hero .hero-copy{position:relative;z-index:1}
+.bf-hero .hero-visual{align-self:stretch;transform:none;perspective:none}
+/* The picture is as high as the card and ends at its right edge, as in Figma */
+.bf-hero .hero-visual img{position:absolute;right:calc(var(--pad)*-1);top:50%;width:min(800px,139%);max-width:none;height:auto;translate:0 -50%;pointer-events:none;border-radius:0}
+@media (max-width:1366px){.bf-hero .hero-visual img{width:130%}}
+.bf-hero.art-low .hero-visual img{top:auto;bottom:calc(var(--space-18)*-1);translate:none}
+@media (min-width:1367px){.bf-hero .hero-visual img{top:auto;bottom:calc(var(--space-18)*-1);translate:none}}
+.bf-hero .bf-ctas{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+
+/* ---------- Home hero: large heading, labels on the left, texts on the right, no illustration ---------- */
+.bf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bf-home .hero-card{align-items:stretch;min-height:720px}
+.bf-home .hero-in{display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-18);padding-block:var(--space-20) var(--space-15);container-type:inline-size}
+.bf-home-k{margin:0 0 var(--space-6);font-size:var(--fs-16);line-height:26px;color:var(--on-dark-80)}
+.bf-home .hero-title{margin:-3px 0 0;font-size:min(var(--fs-display),8.4cqi);line-height:1.2;letter-spacing:-.045em;text-wrap:wrap}
+.bf-home .hero-title .line{padding-bottom:.1em;margin-bottom:-.1em}
+.bf-home .hero-title .line>span{overflow-wrap:break-word;max-width:100%}
+.bf-home .hero-title .line>.hm-rot{display:grid;grid-template-columns:minmax(0,1fr)}
+.hm-rot-i{grid-area:1/1;white-space:normal;overflow-wrap:anywhere;opacity:0;transform:translateY(.4em);transition:opacity .5s var(--ease-out) .3s,transform .8s var(--ease-out) .3s}
+.hm-rot-i.is-on{opacity:1;transform:none}
+.hm-rot-i.is-out{opacity:0;transform:translateY(-.4em);transition-duration:.3s,.4s;transition-delay:0s,0s}
+.bf-home-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
+.bf-home-foot.is-solo>*{grid-column:1/-1}
+.bf-home-pills{display:flex;flex-wrap:wrap;align-content:flex-start;gap:var(--space-2);max-width:440px;margin:0;padding:0;list-style:none}
+.bf-home-pills li{max-width:100%}
+.bf-home-pills li>*{display:flex;align-items:center;min-height:42px;padding:var(--space-2) 22px;border-radius:var(--radius-12);font-size:var(--fs-14);line-height:26px;font-weight:500;color:var(--color-white);background:rgba(255,255,255,.1);overflow-wrap:anywhere}
+.bf-home-pills a{transition:background-color .35s}
+.bf-home-pills a:hover{background:var(--on-dark-20)}
+.bf-home-main{display:grid;align-content:start;gap:var(--space-8)}
+.bf-home-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
+.bf-home-cols p{margin:0;font-size:var(--fs-16);line-height:26px;color:var(--on-dark-80)}
+.bf-home-cols[style*="--n:1"] p{grid-column:1/-1;max-width:640px}
+.bf-home-cols[style*="--n:3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bf-hero.bf-home .bf-ctas{gap:var(--space-3)}
+@media (max-width:1366px){.bf-home .hero-card{min-height:min(720px,max(600px,calc(100vh - 104px)))} .bf-home .hero-in{padding-block:var(--space-16) var(--space-15)}}
+@media (max-width:1280px){.bf-home-foot:not(.is-solo){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+@media (max-width:1024px){
+  .bf-home .hero-card{min-height:0}
+  .bf-home .hero-in{padding-block:var(--space-16)}
+  .bf-home-foot:not(.is-solo){grid-template-columns:minmax(0,1fr);gap:var(--space-10)}
+  .bf-home-pills{max-width:none}
+}
+@media (max-width:767px){
+  .bf-home .hero-in{gap:var(--space-14);padding-block:var(--space-14)}
+  .bf-home-k{margin-bottom:var(--space-5)}
+  .bf-home .hero-title{font-size:min(var(--fs-display),12cqi);line-height:1.15}
+  .bf-home-pills{display:none}
+  .bf-home-cols,.bf-home-cols[style*="--n:3"]{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .bf-home .bf-ctas .btn{width:100%;justify-content:center}
+}
+.bf-home+.hm-trust .logos,.bf-home .hm-trust .logos{margin-block:0;padding-block:calc(var(--space-7) - 2px)}
+@media (prefers-reduced-motion:reduce){.hm-rot-i{transition:none}}

@@ -31,8 +31,9 @@
   --color-primary-deep:#065279;
   --color-ink:var(--e-global-color-secondary, #141B34);
   --color-muted:var(--e-global-color-text, #5F6D77);
-  --color-muted-2:#8A97A0;
+  --color-muted-2:var(--color-muted);  /* one readable gray for all secondary text */
   --color-green:var(--e-global-color-accent, #2EB895);
+  --color-green-text:#137A60;       /* the accent green for small text on white */
   --color-green-light:#7FE0C6;
   --color-green-glow:#9FEBD5;
   --color-amber:#E3A33B;

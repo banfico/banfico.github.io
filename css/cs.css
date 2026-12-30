@@ -93,3 +93,7 @@
   .cst-card-ch h3,.cst-out h3,.cst-sol-item h3{font-size:var(--fs-18)}
   .cst-next-sec{padding-bottom:var(--space-6)}
 }
+
+/* Figures such as Oct 2025 stay inside narrow cards on tablets */
+@media (min-width:768px) and (max-width:1366px){.cst-facts-lg b{font-size:clamp(26px,3.6vw,48px)} .cst-facts:not(.cst-facts-lg) b{font-size:var(--fs-20)}}
+@media (min-width:768px) and (max-width:1024px){.cst-facts-lg li{padding:var(--space-6) var(--space-5)}}

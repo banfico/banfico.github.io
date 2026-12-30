@@ -92,10 +92,8 @@ Add these in Elementor under Advanced > CSS Classes.
 All visible copy is in the HTML, including the copy that the demos animate:
 
 - Trust Directory roles: each role button holds its texts in a hidden `.pl-src` block.
-- Trust Directory hero record: the `.rec-src` block holds the update labels and status lines.
-- AVS hero card: the `.vc-src` block holds the demo checks and status lines.
-- Fraud Intelligence hero: each step has its caption in `data-caption`.
-- Home hero: the result texts are in the markup, the final state in `data-done`.
+- Hero of every page (`css/hero.css`): one background picture, one illustration (WebP, 1600 x 1400) and text.
+  Pictures are in `assets/img/hero/`. The product names in the Home title change by themselves.
 - Contact form messages: `data-ok` and `data-error` on the form note.
 
 Inline `style` attributes are left only for chart data (`--h`, `--v`, `--i`) and SVG internals.

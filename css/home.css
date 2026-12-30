@@ -685,3 +685,6 @@
 .hx-simple .hx-dir{grid-column:1;grid-row:2}
 .hx-simple .hx-prog-row{margin-top:var(--space-5)}
 .hx-simple .hx-ok,.hx-simple .hx-shield{animation:none}
+
+/* Small laptops: the product names under "in numbers" are not squeezed into a narrow column */
+@media (min-width:1025px) and (max-width:1366px){.nb-year{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:var(--space-6)} .nb-year .ny-text{font-size:var(--fs-18)}}
